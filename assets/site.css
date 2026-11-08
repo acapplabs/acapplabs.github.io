@@ -125,6 +125,7 @@ h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; font-weight: 800; m
 .platforms { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 38px 0 0; font-size: 14px; }
 .platforms li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--navy-line); color: var(--on-dark-muted); }
 .platforms li.now { border-color: #8fa6ff; color: #fff; }
+.platforms small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-left: 4px; }
 
 .page-hero { padding: 76px 0 84px; }
 .page-hero .app-icon { width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 22px; background: #fff; padding: 4px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.5); }
@@ -488,6 +489,19 @@ section.dark p { color: var(--on-dark-muted); }
   details.more-card summary { padding: 20px; grid-template-columns: 44px 1fr 20px; gap: 14px; }
   .hero.home { padding: 64px 0 88px; }
   .subnav-title { display: none; }
+  /* Long card lists swipe sideways on phones, with the next card peeking in, instead of a tall stack */
+  .cards.swipe { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 6px; scroll-padding: 0 16px; }
+  .cards.swipe::-webkit-scrollbar { display: none; }
+  .cards.swipe > * { scroll-snap-align: start; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .stats strong { font-size: 32px; }
+  .stats span { font-size: 14px; }
+  .platforms { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; }
+  .platforms li { text-align: center; }
+  /* Finger-sized tap areas for the small text links */
+  .fgrid ul { gap: 0; }
+  .fgrid a { display: inline-block; padding: 12px 0; }
+  .infobar a { display: inline-block; padding: 12px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }

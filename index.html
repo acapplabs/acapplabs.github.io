@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
       <a class="btn btn-blue" href="/apps/">Explore our apps</a>
       <a class="btn btn-ghost" href="/contact/">Get in touch <svg class="arrow"><use href="#arr"/></svg></a>
     </div>
-    <ul class="platforms" aria-label="Platforms"><li class="now">Android</li><li class="now">PC · Steam</li><li>macOS</li><li>Linux</li></ul>
+    <ul class="platforms" aria-label="Platforms"><li class="now">Android</li><li class="now">PC · Steam</li><li>macOS <small>soon</small></li><li>Linux <small>soon</small></li></ul>
   </div>
 </section>
 
@@ -106,7 +106,7 @@
 <section class="block">
   <div class="wrap">
     <div class="head-center"><p class="kicker">What we do</p><h2>Software for the devices you use every day</h2></div>
-    <div class="cards">
+    <div class="cards swipe">
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Android apps</h3><p>Useful everyday tools, like Wayfile, built natively for Android 8 and up, phones and tablets.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></span><h3>PC games</h3><p>Our first game is in design and testing, on its way to Steam.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7M9.5 15v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg></span><h3>Phone meets computer</h3><p>Ways to move files between your own devices over your own Wi-Fi, without a cloud in between.</p></article>
@@ -117,7 +117,7 @@
 <section class="block soft">
   <div class="wrap">
     <div class="head-center"><p class="kicker">How we do it</p><h2>The road every release takes</h2></div>
-    <div class="cards four">
+    <div class="cards four swipe">
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></svg></span><h3><span class='num'>01</span>Plan and design</h3><p>A written plan, screens and words first, every decision recorded with its reason.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3><span class='num'>02</span>Build and translate</h3><p>Native code, and every text in all 14 languages before release.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-10V3"/></svg></span><h3><span class='num'>03</span>Test on real devices</h3><p>A written test list, real phones and many Android versions.</p></article>
@@ -133,7 +133,7 @@
       <div><p class="kicker">The tough tests</p><h2>We try to break it before you can</h2></div>
       <a class="btn btn-white" href="/security/">Our security approach <svg class="arrow"><use href="#arr"/></svg></a>
     </div>
-    <div class="cards">
+    <div class="cards swipe">
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Attacked on purpose</h3><p>About 30 attack attempts from the same Wi-Fi: wrong PINs, other computers, forged requests. All refused.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Booby-trapped files</h3><p>ZIP files that lie about their size or try to escape their folder, and a 20,000 × 20,000 pixel image. No crash, nothing written outside.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M11 11h2M11 14h2M11 17h2"/></svg></span><h3>Tricky file names</h3><p>Names with hidden direction characters that disguise an app as a document are shown as they really are.</p></article>
@@ -147,7 +147,7 @@
 <section class="block">
   <div class="wrap">
     <div class="head-center"><p class="kicker">Made for the people using it</p><h2>Small ideas that make a big difference</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Things we built so our apps are easier and safer to use.</p></div>
-    <div class="cards">
+    <div class="cards swipe">
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Learn as you go</h3><p>Every home screen tile in Wayfile has an ⓘ button that explains what it does and how to use it.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Undo, not regret</h3><p>Copy, move, rename or delete, then take it back with one tap.</p></article>
       <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>PIN plus your OK</h3><p>A computer connects only with a one-time PIN and your approval on the phone.</p></article>
@@ -164,7 +164,7 @@
     <div class="stats">
       <div><strong>14</strong><span>languages, including right-to-left Arabic</span></div>
       <div><strong>79</strong><span>steps in Wayfile's written test list</span></div>
-      <div><strong>31</strong><span>issues found in testing, each fixed or explained</span></div>
+      <div><strong>34</strong><span>issues found in testing, 32 already fixed or settled</span></div>
       <div><strong>3</strong><span>rounds of security review before launch</span></div>
     </div>
   </div>
@@ -195,6 +195,6 @@
   <div class="wrap fbottom">© <span id="y">2026</span> AC App Labs. All rights reserved.</div>
 </footer>
 
-<script src="/assets/site.js?v=8"></script>
+<script src="/assets/site.js?v=9"></script>
 </body>
 </html>

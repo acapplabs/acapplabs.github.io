@@ -1,10 +1,18 @@
 # Builds every page of the site: home, apps, studio pages, Wayfile, support, legal and licenses.
 # Usage: python -I tools/build_pages.py <this repo> <app repo>/tasarim
 # Legal texts come from the app repo (tasarim/*.md), the library list from its assets.
-import pathlib, sys
+import pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1])
-V = "8"  # bump when site.css or site.js change, so browsers drop cached copies
+TASARIM = pathlib.Path(sys.argv[2])
+V = "9"  # bump when site.css or site.js change, so browsers drop cached copies
+
+# Issue counts come straight from the app's test list, so the site never shows a stale number.
+_issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-8").split("## Bulunan hatalar", 1)[1].splitlines()
+               if re.match(r"\| *\d+ *\|", l)]
+ISSUES = len(_issue_rows)
+RESOLVED = sum(not l.rstrip().rstrip("|").split("|")[-1].strip().startswith("Açık") for l in _issue_rows)
+ISSUES_NOTE = f"{RESOLVED} already fixed or settled" if RESOLVED < ISSUES else "each fixed or explained"
 
 HEAD = """<!doctype html>
 <html lang="{lang}">
@@ -199,7 +207,7 @@ page("/", "AC App Labs – Independent software studio",
       <a class="btn btn-blue" href="/apps/">Explore our apps</a>
       <a class="btn btn-ghost" href="/contact/">Get in touch {ARROW}</a>
     </div>
-    <ul class="platforms" aria-label="Platforms"><li class="now">Android</li><li class="now">PC · Steam</li><li>macOS</li><li>Linux</li></ul>""",
+    <ul class="platforms" aria-label="Platforms"><li class="now">Android</li><li class="now">PC · Steam</li><li>macOS <small>soon</small></li><li>Linux <small>soon</small></li></ul>""",
      f"""
 <section class="block">
   <div class="wrap intro">
@@ -241,7 +249,7 @@ page("/", "AC App Labs – Independent software studio",
 {head_center("What we do", "Software for the devices you use every day")}
 {cards([("phone", "Android apps", "Useful everyday tools, like Wayfile, built natively for Android 8 and up, phones and tablets."),
         ("game", "PC games", "Our first game is in design and testing, on its way to Steam."),
-        ("pc", "Phone meets computer", "Ways to move files between your own devices over your own Wi-Fi, without a cloud in between.")])}
+        ("pc", "Phone meets computer", "Ways to move files between your own devices over your own Wi-Fi, without a cloud in between.")], "cards swipe")}
   </div>
 </section>
 
@@ -251,7 +259,7 @@ page("/", "AC App Labs – Independent software studio",
 {cards([("pen", "<span class='num'>01</span>Plan and design", "A written plan, screens and words first, every decision recorded with its reason."),
         ("code", "<span class='num'>02</span>Build and translate", "Native code, and every text in all 14 languages before release."),
         ("flask", "<span class='num'>03</span>Test on real devices", "A written test list, real phones and many Android versions."),
-        ("rocket", "<span class='num'>04</span>Review and release", "A security review, then a careful release with a public changelog.")], "cards four")}
+        ("rocket", "<span class='num'>04</span>Review and release", "A security review, then a careful release with a public changelog.")], "cards four swipe")}
     <p class="center mt"><a class="more-link" href="/process/">See the full process {ARROW}</a></p>
   </div>
 </section>
@@ -267,7 +275,7 @@ page("/", "AC App Labs – Independent software studio",
         ("file", "Tricky file names", "Names with hidden direction characters that disguise an app as a document are shown as they really are."),
         ("wifi", "Real-world networks", "Open Wi-Fi without a password, mobile data, and a phone locked in the middle of a transfer."),
         ("phone", "Many phones, many versions", "Real phones of different brands and many Android versions, checked against a 79-step test list."),
-        ("bolt", "Speed, measured", "Cold start timed on a real phone: about a third of a second.")])}
+        ("bolt", "Speed, measured", "Cold start timed on a real phone: about a third of a second.")], "cards swipe")}
   </div>
 </section>
 
@@ -279,7 +287,7 @@ page("/", "AC App Labs – Independent software studio",
         ("lock", "PIN plus your OK", "A computer connects only with a one-time PIN and your approval on the phone."),
         ("users", "Shared-computer mode", "On an internet café or school PC, the session ends by itself and the page clears."),
         ("folder", "Added today", "Everything that arrived today in one list, wherever it was saved."),
-        ("lang", "Your language", "14 languages, with a full right-to-left layout for Arabic.")])}
+        ("lang", "Your language", "14 languages, with a full right-to-left layout for Arabic.")], "cards swipe")}
     <p class="center mt"><a class="more-link" href="/wayfile/">See it in Wayfile {ARROW}</a></p>
   </div>
 </section>
@@ -289,7 +297,7 @@ page("/", "AC App Labs – Independent software studio",
     <div class="stats">
       <div><strong>14</strong><span>languages, including right-to-left Arabic</span></div>
       <div><strong>79</strong><span>steps in Wayfile's written test list</span></div>
-      <div><strong>31</strong><span>issues found in testing, each fixed or explained</span></div>
+      <div><strong>{ISSUES}</strong><span>issues found in testing, {ISSUES_NOTE}</span></div>
       <div><strong>3</strong><span>rounds of security review before launch</span></div>
     </div>
   </div>
@@ -431,7 +439,7 @@ page("/process/", "How we work – AC App Labs",
     <div class="stats">
       <div><strong>79</strong><span>steps in the written test list</span></div>
       <div><strong>9–17</strong><span>Android versions checked</span></div>
-      <div><strong>31</strong><span>issues logged in testing, each fixed or explained</span></div>
+      <div><strong>{ISSUES}</strong><span>issues logged in testing, {ISSUES_NOTE}</span></div>
       <div><strong>3</strong><span>security review rounds</span></div>
     </div>
   </div>
@@ -564,7 +572,7 @@ page("/wayfile/", "Wayfile – File manager for Android",
 {head_center("How it is tested", "Tried on real phones before you get it")}
     <div class="stats">
       <div><strong>79</strong><span>steps in the written test list</span></div>
-      <div><strong>31</strong><span>issues logged, each fixed or explained</span></div>
+      <div><strong>{ISSUES}</strong><span>issues logged, {ISSUES_NOTE}</span></div>
       <div><strong>9–17</strong><span>Android versions checked</span></div>
       <div><strong>3</strong><span>security review rounds</span></div>
     </div>
@@ -804,7 +812,6 @@ def md(src):
             out.append("  <p>" + "<br>\n  ".join(para) + "</p>")
     return "\n".join(out)
 
-TASARIM = pathlib.Path(sys.argv[2])
 DATE_EN, DATE_TR = "28 October 2026", "28 Ekim 2026"
 en = (TASARIM / "GIZLILIK_POLITIKASI_EN.md").read_text(encoding="utf-8").replace("[publication date]", DATE_EN)
 tr = (TASARIM / "GIZLILIK_POLITIKASI_TASLAK.md").read_text(encoding="utf-8").split("\n## Kullanıcının metninde")[0].replace("[yayın tarihi]", DATE_TR)
