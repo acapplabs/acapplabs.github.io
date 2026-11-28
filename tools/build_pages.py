@@ -5,7 +5,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1])
 TASARIM = pathlib.Path(sys.argv[2])
-V = "9"  # bump when site.css or site.js change, so browsers drop cached copies
+V = "10"  # bump when site.css or site.js change, so browsers drop cached copies
 
 # Issue counts come straight from the app's test list, so the site never shows a stale number.
 _issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-8").split("## Bulunan hatalar", 1)[1].splitlines()
@@ -91,13 +91,14 @@ def nav(current):
     def item(href, label, extra=""):
         cur = HERE if current == href or (href != "/" and current.startswith(href)) else ""
         return f'      <li><a href="{href}"{cur}>{label}{extra}</a></li>'
-    apps_cur = HERE if current.startswith(("/apps/", "/wayfile/")) else ""
+    apps_cur = HERE if current.startswith(("/apps/", "/wayfile/", "/rackside/")) else ""
     return "\n".join([
         item("/", "Home"),
         f"""      <li>
         <button aria-expanded="false" aria-controls="mega"{apps_cur}>Apps {CHEV}</button>
         <div class="mega" id="mega">
           <a href="/wayfile/"><img src="/assets/wayfile.png" alt=""><span><b>Wayfile</b><small>File manager for Android</small></span><span class="tag">Soon</span></a>
+          <a href="/rackside/"><img src="/assets/rackside-small.png" alt=""><span><b>Rackside</b><small>Network field kit for Windows</small></span><span class="tag">Soon</span></a>
           <a href="/apps/#game"><span class="slot" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></span><span><b>PC game</b><small>Coming soon on Steam</small></span><span class="tag">In design</span></a>
           <a href="/apps/#android"><span class="slot" aria-hidden="true">+</span><span><b>New Android app</b><small>Design and testing</small></span><span class="tag">In design</span></a>
           <a href="/apps/"><span class="slot" aria-hidden="true">≡</span><span><b>All apps</b><small>Everything we make</small></span><span></span></a>
@@ -111,7 +112,7 @@ def nav(current):
 
 
 COLUMNS = [
-    ("Apps", [("/wayfile/", "Wayfile"), ("/apps/#game", "PC game"), ("/apps/#android", "New Android app"), ("/apps/", "All apps")]),
+    ("Apps", [("/wayfile/", "Wayfile"), ("/rackside/", "Rackside"), ("/apps/#game", "PC game"), ("/apps/#android", "New Android app"), ("/apps/", "All apps")]),
     ("Studio", [("/about/", "About the studio"), ("/process/", "How we work"), ("/security/", "Security"), ("/support/", "Support"), ("/contact/", "Contact")]),
     ("Legal", [("/wayfile/privacy/", "Privacy policy"), ("/wayfile/terms/", "Terms of use"), ("/wayfile/licenses/", "Licenses")]),
 ]
@@ -169,6 +170,9 @@ ICONS = {
     "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     "game": '<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/>',
     "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    "term": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>',
+    "pulse": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    "rack": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h10"/><circle cx="8" cy="8" r=".6"/><circle cx="8" cy="12" r=".6"/><circle cx="8" cy="16" r=".6"/>',
 }
 
 
@@ -230,6 +234,10 @@ page("/", "AC App Labs – Independent software studio",
       <a class="slide" href="/wayfile/">
         <div><span class="tagline">Android · Coming soon</span><h3>Wayfile</h3><p>A tidy, private file manager. Browse and clean up your phone, and move files to your computer or NAS over Wi-Fi.</p><span class="btn btn-white">Explore Wayfile {ARROW}</span></div>
         <div class="shot"><img src="/assets/wayfile-home.jpg" alt="" width="540" height="1200"></div>
+      </a>
+      <a class="slide landscape" href="/rackside/" style="--glow: rgba(52,211,153,.45)">
+        <div><span class="tagline">Windows · Field testing</span><h3>Rackside</h3><p>The all-in-one network field kit for Windows. Switch know-how for 11 brands, a built-in terminal, live port lights and one-click PC fixes, even offline.</p><span class="btn btn-white">Explore Rackside {ARROW}</span></div>
+        <div class="shot"><img src="/assets/rackside-lights.jpg" alt="" width="420" height="324"></div>
       </a>
       <a class="slide" href="/apps/#game" style="--glow: rgba(255,61,127,.55)">
         <span class="ribbon">Coming soon on Steam</span>
@@ -317,10 +325,10 @@ page("/", "AC App Labs – Independent software studio",
 
 # ---------- Apps ----------
 page("/apps/", "Apps – AC App Labs",
-     "Apps by AC App Labs: Wayfile, a private file manager for Android, and what comes next.",
+     "Apps by AC App Labs: Wayfile, a private file manager for Android, Rackside, a network field kit for Windows, and what comes next.",
      """    <p class="eyebrow">AC App Labs</p>
     <h1>Our <span>apps</span></h1>
-    <p class="lead">One app on its way to Google Play, a game for Steam and a new Android app in the works.</p>""",
+    <p class="lead">One app on its way to Google Play, a network tool for Windows in field testing, a game for Steam and a new Android app in the works.</p>""",
      f"""
 <section class="block">
   <div class="wrap">
@@ -345,7 +353,25 @@ page("/apps/", "Apps – AC App Labs",
   </div>
 </section>
 
-<section class="block soft" id="game">
+<section class="block soft" id="rackside">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Windows · Field testing</p>
+      <h2>Rackside</h2>
+      <p class="lead">The all-in-one network field kit for anyone standing at a rack cabinet with a laptop.</p>
+      <ul class="ticks">
+        <li>Switch handbook for 11 brands: factory IP, login, lights and commands</li>
+        <li>Built-in SSH, Telnet and console-cable terminal</li>
+        <li>Live front panel, port errors and fiber light over SNMP</li>
+        <li>No install, no account, works without internet</li>
+      </ul>
+      <a class="btn btn-blue" href="/rackside/">Explore Rackside {ARROW}</a>
+    </div>
+    <div class="shot-card"><img src="/assets/rackside-panel.jpg" alt="Rackside reading a switch's front panel" width="1320" height="860"></div>
+  </div>
+</section>
+
+<section class="block" id="game">
   <div class="wrap intro">
     <div><span class="status-chip">Coming soon on Steam</span><p class="kicker" style="margin-top:18px">PC game · Design and testing</p><h2>Our first game</h2></div>
     <div>
@@ -355,7 +381,7 @@ page("/apps/", "Apps – AC App Labs",
   </div>
 </section>
 
-<section class="block" id="android">
+<section class="block soft" id="android">
   <div class="wrap intro">
     <div><span class="status-chip">In design</span><p class="kicker" style="margin-top:18px">Android · Design and testing</p><h2>A new Android app</h2></div>
     <div>
@@ -653,6 +679,151 @@ page("/wayfile/", "Wayfile – File manager for Android",
       <a class="btn btn-line" href="/wayfile/terms/tr/">Kullanım koşulları (Türkçe)</a>
       <a class="btn btn-line" href="/wayfile/help/">Wayfile help</a>
     </div>
+  </div>
+</section>
+""", doc=False, hero_cls="page-hero tall")
+
+# ---------- Rackside ----------
+RS_SHOWCASE = """<div class="showcase-band"><div class="wrap showcase" id="closer">
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-title"><img src="/assets/rackside.png" alt="" width="44" height="44"><div><b>A closer look at Rackside</b><small>Tap a number to see what it does</small></div></div>
+      <div class="seg" role="tablist">
+        <button role="tab" aria-selected="true" data-view="v-guide">Switch handbook</button>
+        <button role="tab" aria-selected="false" data-view="v-panel">Front panel</button>
+      </div>
+    </div>
+    <div class="view wide" id="v-guide">
+      <div class="screen">
+        <img src="/assets/rackside-workshop.jpg" alt="Rackside switch workshop with the Moxa handbook open" width="1320" height="860">
+        <button class="hot" data-i="1" style="left:20%;top:19.5%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:29%;top:31.6%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:9%;top:49.5%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:44%;top:64%" aria-label="4">4</button>
+      </div>
+      <ol class="notes">
+        <li><button data-i="1"><span class="n">01</span><span><b>Pick the brand</b><span class="t">Commands, port names, lights and fixes all follow it.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Six tools, one place</b><span class="t">Handbook, faults, connect, DHCP, ping sweep, front panel.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Factory facts</b><span class="t">Default IP, login, console speed and how to reset.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Commands by task</b><span class="t">Fill in the blanks, send to the switch or copy.</span></span></button></li>
+      </ol>
+    </div>
+    <div class="view wide" id="v-panel" hidden>
+      <div class="screen">
+        <img src="/assets/rackside-panel.jpg" alt="Rackside showing a switch's ports live" width="1320" height="860">
+        <button class="hot" data-i="1" style="left:43%;top:46.5%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:17%;top:54.8%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:16%;top:64.5%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:48%;top:75%" aria-label="4">4</button>
+      </div>
+      <ol class="notes">
+        <li><button data-i="1"><span class="n">01</span><span><b>Read only</b><span class="t">Reads the switch over SNMP and changes nothing on it.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Who is it?</b><span class="t">Name, model and firmware, straight from the device.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Ports at a glance</b><span class="t">Linked, busy, errors, just reconnected or no cable.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Click a port</b><span class="t">Its details and the commands for that port.</span></span></button></li>
+      </ol>
+    </div>
+  </div>
+</div></div>"""
+
+RS_BRANDS = ["Cisco", "Huawei", "Moxa", "Planet", "HP / Aruba", "TP-Link", "D-Link", "Hirschmann", "Siemens", "MikroTik", "Ubiquiti"]
+
+page("/rackside/", "Rackside – Network field kit for Windows",
+     "Rackside is the all-in-one network field kit for Windows: switch know-how for 11 brands, a built-in SSH, Telnet and console terminal, live switch ports, DHCP and ping tools, and one-click PC fixes. No install, no internet needed.",
+     f"""    <img class="app-icon flat" src="/assets/rackside.png" alt="" width="88" height="88">
+    <h1>Rackside</h1>
+    <p class="lead">The network field kit that fits in your pocket. Walk up to any rack cabinet, plug in, and know exactly what to do, from the first ping to the last port.</p>
+    <span class="status">In field testing · Windows 10 and 11</span>""",
+     f"""
+{RS_SHOWCASE}
+
+<section class="block">
+  <div class="wrap intro">
+    <div><p class="kicker">Why Rackside</p><h2>One tool instead of a whole toolbag</h2></div>
+    <div>
+      <p class="big">A switch handbook, a terminal, a network scanner, a DHCP planner and a PC repair kit, working together in a single window.</p>
+      <p>Pick a brand once and everything adapts: the commands, the port names, the meaning of every light and the steps to fix what is wrong. No manuals to dig up, no forum threads, no guesswork. Just unzip it on a laptop or a USB stick and you are ready, even in a cabinet room with no internet at all.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="features">
+  <div class="wrap">
+{head_center("What it does", "From an unknown switch to a working network", "Tap a card to see the details.")}
+{more_cards([
+    ("rack", "Switch know-how, built in", "11 brands, from factory settings to fixes.",
+     ["Default IP, login, web address, console speed and reset steps at a glance.",
+      "Current and older model series side by side, with what changes between generations.",
+      "228 ready commands sorted by task. Commands that change settings are clearly marked."]),
+    ("term", "A smarter terminal", "SSH, Telnet and the console cable in one place.",
+     ["Long --More-- output scrolls by itself.", "Send any handbook command with your values already filled in.",
+      "Keep a full log of every session with one click."]),
+    ("shield", "Sure it's the right switch", "A step-by-step connection check.",
+     ["Ping, management ports, maker from the MAC address, SNMP identity and login banner, in seconds.",
+      "Warns you instantly when the device is not the brand you expect."]),
+    ("pulse", "Switch health at a glance", "Port errors, fiber light and ring state, live.",
+     ["Growing errors and ports that just dropped jump out in color.",
+      "Fiber light in dBm, temperature and spanning tree status.",
+      "Back up the configuration over SSH or TFTP and compare any two versions line by line."]),
+    ("wifi", "Everyday cabinet tools", "DHCP, flush and ping sweep, ready when you are.",
+     ["Plan a DHCP pool and get the exact commands for your switch.",
+      "See whether a PC gets an address, then release, renew and flush DNS.",
+      "Ping a whole range at once and see who answers, with MAC address and maker."]),
+    ("pc", "And every PC around it", "One-click fixes for everyday Windows problems.",
+     ["IP settings, shared folders, printers, Outlook, users and USB storage.",
+      "A full health check in one click, plus drivers, disk space and hardware inventory reports.",
+      "Find the PCs on the network and manage them remotely."]),
+])}
+  </div>
+</section>
+
+<section class="block" id="screens">
+  <div class="wrap">
+{head_center("Screens", "At its best when something is not working")}
+    <div class="shots">
+      <figure class="shot-card"><img src="/assets/rackside-crisis.jpg" alt="Fault cards with steps and commands for a Moxa switch" width="1320" height="860" loading="lazy">
+        <figcaption><b>Faults and emergencies</b>33 real-world scenarios, from a broken ring to a forgotten password or PCs without an address, each with clear steps and ready commands.</figcaption></figure>
+      <figure class="shot-card"><img src="/assets/rackside-lights.jpg" alt="Light simulator showing what each switch light means" width="420" height="324" loading="lazy">
+        <figcaption><b>Read the lights like a pro</b>Every brand's lights blink just like the real device: healthy, busy, in trouble or dark. Pick a state and see what each light is telling you.</figcaption></figure>
+    </div>
+    <p class="center mt" style="color:var(--muted)">Screenshots show demo data. The interface is in Turkish for now.</p>
+  </div>
+</section>
+
+<section class="block soft" id="safe">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Safe on a live network</p>
+      <h2>Looks first, changes only when you say so</h2>
+      <ul class="ticks">
+        <li>Checks, the front panel, health and ping only read. Nothing on the switch changes.</li>
+        <li>Any command that changes settings waits for your OK, and reset or erase commands warn you twice.</li>
+        <li>A temporary IP for reaching a new switch is checked for conflicts first and removed automatically.</li>
+        <li>Switch passwords stay in Windows' own Credential Manager.</li>
+        <li>No account, no cloud, nothing sent anywhere.</li>
+      </ul>
+    </div>
+    <figure class="shot-card"><img src="/assets/rackside-verify.jpg" alt="Connection check results, step by step" width="430" height="292" loading="lazy">
+      <figcaption><b>Connection check</b>Know you are talking to the right switch before you type a single command, with a clear verdict at the end.</figcaption></figure>
+  </div>
+</section>
+
+<section class="block" id="brands">
+  <div class="wrap">
+{head_center("Brands", "Speaks the language of 11 switch brands", "Brand names belong to their owners. Rackside is not affiliated with any of them.")}
+    <ul class="brand-chips">{"".join(f"<li>{b}</li>" for b in RS_BRANDS)}</ul>
+  </div>
+</section>
+
+<section class="block soft">
+  <div class="wrap">
+{head_center("Details", "Good to know")}
+    <div class="facts-row">
+      <div><strong>Windows 10 and 11</strong><span>64-bit. Nothing to install: unzip and run, even from a USB stick.</span></div>
+      <div><strong>Works offline</strong><span>Every handbook and every tool works without internet.</span></div>
+      <div><strong>In field testing</strong><span>Proving itself on real switches right now. Turkish interface for now.</span></div>
+    </div>
+    <p class="center mt"><a class="more-link" href="/contact/">Questions or want early access? Get in touch {ARROW}</a></p>
   </div>
 </section>
 """, doc=False, hero_cls="page-hero tall")

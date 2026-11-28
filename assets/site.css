@@ -505,3 +505,14 @@ section.dark p { color: var(--on-dark-muted); }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+/* Screenshot cards (Rackside page and apps list) */
+.shot-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; box-shadow: 0 30px 60px -34px rgba(5,10,46,.45); }
+.shot-card img { border-radius: 9px; }
+.shot-card figcaption { padding: 14px 6px 4px; color: var(--muted); font-size: 15px; }
+.shot-card figcaption b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+.shots { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+.shots .stack { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.brand-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.brand-chips li { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 700; color: var(--ink); }
+@media (max-width: 900px) { .shots { grid-template-columns: 1fr; } }.page-hero .app-icon.flat { background: none; padding: 0; border-radius: 22%; }
