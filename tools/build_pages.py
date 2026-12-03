@@ -5,7 +5,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(sys.argv[1])
 TASARIM = pathlib.Path(sys.argv[2])
-V = "10"  # bump when site.css or site.js change, so browsers drop cached copies
+V = "19"  # bump when site.css or site.js change, so browsers drop cached copies
 
 # Issue counts come straight from the app's test list, so the site never shows a stale number.
 _issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-8").split("## Bulunan hatalar", 1)[1].splitlines()
@@ -27,8 +27,9 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={v}">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -37,13 +38,6 @@ HEAD = """<!doctype html>
   <symbol id="left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
-
-<div class="infobar">
-  <div class="wrap">
-    <span><span class="dot"></span>Wayfile is coming soon to Google Play · <a href="/wayfile/">Learn more</a></span>
-    <ul><li><a href="/support/">Support</a></li><li><a href="/wayfile/privacy/">Privacy</a></li></ul>
-  </div>
-</div>
 
 <header class="nav">
   <div class="wrap">
@@ -57,7 +51,7 @@ HEAD = """<!doctype html>
 </header>
 {subnav}
 <section class="{hero_cls}">
-  <div class="galaxy" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="swirl"></i><b></b></div>
+  <canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
 {hero}
   </div>
@@ -200,128 +194,110 @@ def head_center(kicker, title, sub=""):
 
 
 ARROW = '<svg class="arrow"><use href="#arr"/></svg>'
+# Black cats peeking over the Contact us and Support buttons: eyes follow the pointer, they wave, tilt, duck and pop back up.
+def peek_cat(kind):
+    """kind "a" sits on Contact us (tail right, a paw that waves), "b" on Support (tail left, a puzzled tilt)."""
+    tail = "M110 96c18 0 22-20 16-34-3-7 5-12 9-6" if kind == "a" else "M30 96c-18 0-22-20-16-34 3-7-5-12-9-6"
+    q = '<text class="q" x="112" y="24">?</text>' if kind == "b" else ""
+    return f"""<span class="peek peek-{kind}" aria-hidden="true"><svg viewBox="0 0 140 100">
+        <g class="kitty">
+          <g class="tail"><path class="tail-rim" d="{tail}"/><path class="tail-fur" d="{tail}"/></g>
+          <path class="fur" d="M28 102c0-24 18-36 42-36s42 12 42 36z"/>
+          <g class="head">
+            <g class="ear ear-l"><path class="fur" d="M37 50V15q1-5 5-2l21 17z"/><path class="ear-in" d="M42 39V22l13 10z"/></g>
+            <g class="ear ear-r"><path class="fur" d="M103 50V15q-1-5-5-2L77 30z"/><path class="ear-in" d="M98 39V22L85 32z"/></g>
+            <ellipse class="fur" cx="70" cy="57" rx="40" ry="33"/>
+            <g class="eyes">
+              <circle class="white" cx="54" cy="56" r="12.5"/><circle class="white" cx="86" cy="56" r="12.5"/>
+              <g class="pup"><circle class="pupil" cx="54" cy="57" r="8"/><circle class="shine" cx="57.5" cy="53" r="3.3"/><circle class="shine" cx="51" cy="60.5" r="1.4"/></g>
+              <g class="pup"><circle class="pupil" cx="86" cy="57" r="8"/><circle class="shine" cx="89.5" cy="53" r="3.3"/><circle class="shine" cx="83" cy="60.5" r="1.4"/></g>
+            </g>
+            <path class="lid" d="M42 57q12 7 24 0M74 57q12 7 24 0"/>
+            <path class="nose" d="M67.4 70h5.2l-2.6 3.2z"/>
+            <path class="mouth" d="M70 73.2q-2.6 3.2-5.4 1.6M70 73.2q2.6 3.2 5.4 1.6"/>
+            <path class="whisk" d="M36 66l-17-3M36 71l-17 1M104 66l17-3M104 71l17 1"/>
+          </g>
+          <ellipse class="fur paw-l" cx="52" cy="100" rx="12" ry="7"/>
+          <g class="paw"><ellipse class="fur" cx="88" cy="100" rx="12" ry="7"/></g>
+        </g>{q}
+      </svg></span>"""
 
 # ---------- Home ----------
 page("/", "AC App Labs – Independent software studio",
-     "AC App Labs is an independent software studio making Android apps, PC games and tools that connect your devices. Privacy first, tested hard, built with care.",
-     f"""    <span class="pill"><b>New</b>Wayfile is being tested · a PC game and a new app are in design</span>
-    <h1>We build <span>clear, reliable software</span> for phones and computers</h1>
-    <p>AC App Labs is an independent software studio. We design, build, translate and test every app and game ourselves, with privacy as the starting point.</p>
+     "AC App Labs is an independent software studio making Android apps, Windows tools and PC games. Privacy first, tested hard, built with care.",
+     f"""    <ul class="now" aria-label="What we are working on"><li>Wayfile, soon on Google Play</li><li>Rackside, in field testing</li><li class="design">A PC game and a new Android app, in design</li></ul>
+    <h1><span class="ln"><span>Made with care,</span></span><span class="ln"><span>kept simple.</span></span></h1>
+    <p class="lead">AC App Labs is a small, independent software studio. We make Android apps, Windows tools and PC games, and we design, build, translate and test every one of them ourselves.</p>
     <div class="actions">
       <a class="btn btn-blue" href="/apps/">Explore our apps</a>
-      <a class="btn btn-ghost" href="/contact/">Get in touch {ARROW}</a>
-    </div>
-    <ul class="platforms" aria-label="Platforms"><li class="now">Android</li><li class="now">PC · Steam</li><li>macOS <small>soon</small></li><li>Linux <small>soon</small></li></ul>""",
+      <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+    </div>""",
      f"""
-<section class="block">
-  <div class="wrap intro">
-    <div><p class="kicker">Who we are</p><h2>A small studio that builds the whole thing</h2></div>
-    <div>
-      <p class="big">We design, code, translate, test and support everything we release, from the first sketch to the last update.</p>
-      <p>Nobody else decides what goes into our software, so we can keep it simple, private and well tested. We would rather ship one thing that works than five that almost do. <a class="more-link" href="/about/">More about us {ARROW}</a></p>
-    </div>
+<section class="manifest">
+  <div class="wrap">
+    <p>We are a small studio that builds the whole thing. From the first sketch to the last update, nobody else decides what goes into our software, so we keep it <em>simple,</em> <em>private</em> and <em>well tested.</em> We would rather ship one thing that works than five that almost do.</p>
+    <a class="more-link" href="/about/">More about the studio {ARROW}</a>
   </div>
 </section>
 
-<section class="block apps-band" id="apps">
-  <div class="band-words" aria-hidden="true"><span>DESIGN · BUILD · TEST · SHIP · DESIGN · BUILD · TEST · SHIP · </span><span>DESIGN · BUILD · TEST · SHIP · DESIGN · BUILD · TEST · SHIP · </span></div>
+<section class="block" id="apps" style="padding-top:60px">
   <div class="wrap">
-    <div class="head-row">
-      <div><p class="kicker">What we are building</p><h2>Our apps and games</h2></div>
-      <div class="rail-ctrl"><button data-rail="app-rail" data-dir="-1" aria-label="Previous"><svg><use href="#left"/></svg></button><button data-rail="app-rail" data-dir="1" aria-label="Next"><svg><use href="#right"/></svg></button></div>
-    </div>
-    <div class="rail wide" id="app-rail">
-      <a class="slide" href="/wayfile/">
-        <div><span class="tagline">Android · Coming soon</span><h3>Wayfile</h3><p>A tidy, private file manager. Browse and clean up your phone, and move files to your computer or NAS over Wi-Fi.</p><span class="btn btn-white">Explore Wayfile {ARROW}</span></div>
-        <div class="shot"><img src="/assets/wayfile-home.jpg" alt="" width="540" height="1200"></div>
+    <div class="head-row up"><h2>Our apps and games</h2><a class="more-link" href="/apps/">All apps {ARROW}</a></div>
+    <div class="app-stack">
+      <a class="app-panel" href="/wayfile/" style="--glow:#6b3be0">
+        <div class="txt">
+          <span class="kind"><img src="/assets/wayfile.png" alt="" width="42" height="42">Android, coming soon to Google Play</span>
+          <h3>Wayfile</h3>
+          <p>A tidy, private file manager. Browse and clean up your phone, and move files to your computer or NAS over Wi-Fi.</p>
+          <ul class="ticks"><li>Browse, search and organize every file</li><li>Free up space with a clear cleanup</li><li>Send files to your computer with a one-time PIN</li><li>14 languages, Android 8 and up</li></ul>
+          <span class="btn btn-blue">Explore Wayfile {ARROW}</span>
+        </div>
+        <div class="vis" aria-hidden="true"><img class="v-pc" src="/assets/wayfile-pc.jpg" alt="" width="960" height="600"><img class="v-ph" src="/assets/wayfile-home.jpg" alt="" width="540" height="1200"></div>
       </a>
-      <a class="slide landscape" href="/rackside/" style="--glow: rgba(52,211,153,.45)">
-        <div><span class="tagline">Windows · Field testing</span><h3>Rackside</h3><p>The all-in-one network field kit for Windows. Switch know-how for 11 brands, a built-in terminal, live port lights and one-click PC fixes, even offline.</p><span class="btn btn-white">Explore Rackside {ARROW}</span></div>
-        <div class="shot"><img src="/assets/rackside-lights.jpg" alt="" width="420" height="324"></div>
-      </a>
-      <a class="slide" href="/apps/#game" style="--glow: rgba(255,61,127,.55)">
-        <span class="ribbon">Coming soon on Steam</span>
-        <div><span class="tagline">PC game · Design and testing</span><h3>Our first game</h3><p>We are making a game for PC. It is in design and testing now, and it will come to Steam. More to show soon.</p><span class="btn btn-white">Learn more {ARROW}</span></div>
-        <div class="art-tile" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS["game"]}</svg></div>
-      </a>
-      <a class="slide" href="/apps/#android" style="--glow: rgba(35,80,255,.7)">
-        <div><span class="tagline">Android · Design and testing</span><h3>A new Android app</h3><p>Our next app for Android is being designed and tested. We will share its name and details when it is ready.</p><span class="btn btn-white">Learn more {ARROW}</span></div>
-        <div class="art-tile" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS["phone"]}</svg></div>
+      <a class="app-panel" href="/rackside/" style="--glow:#10a37f">
+        <div class="txt">
+          <span class="kind"><img src="/assets/rackside.png" alt="" width="42" height="42">Windows 10 and 11, in field testing</span>
+          <h3>Rackside</h3>
+          <p>The all-in-one network field kit for anyone standing at a rack cabinet with a laptop.</p>
+          <ul class="ticks"><li>Switch handbook for 11 brands</li><li>SSH, Telnet and console-cable terminal</li><li>Live front panel and port errors over SNMP</li><li>No install, no account, works offline</li></ul>
+          <span class="btn btn-blue">Explore Rackside {ARROW}</span>
+        </div>
+        <div class="vis" aria-hidden="true"><img class="v-wide" src="/assets/rackside-panel.jpg" alt="" width="1320" height="860"><img class="v-small" src="/assets/rackside-lights.jpg" alt="" width="420" height="324"></div>
       </a>
     </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-{head_center("What we do", "Software for the devices you use every day")}
-{cards([("phone", "Android apps", "Useful everyday tools, like Wayfile, built natively for Android 8 and up, phones and tablets."),
-        ("game", "PC games", "Our first game is in design and testing, on its way to Steam."),
-        ("pc", "Phone meets computer", "Ways to move files between your own devices over your own Wi-Fi, without a cloud in between.")], "cards swipe")}
-  </div>
-</section>
-
-<section class="block soft">
-  <div class="wrap">
-{head_center("How we do it", "The road every release takes")}
-{cards([("pen", "<span class='num'>01</span>Plan and design", "A written plan, screens and words first, every decision recorded with its reason."),
-        ("code", "<span class='num'>02</span>Build and translate", "Native code, and every text in all 14 languages before release."),
-        ("flask", "<span class='num'>03</span>Test on real devices", "A written test list, real phones and many Android versions."),
-        ("rocket", "<span class='num'>04</span>Review and release", "A security review, then a careful release with a public changelog.")], "cards four swipe")}
-    <p class="center mt"><a class="more-link" href="/process/">See the full process {ARROW}</a></p>
-  </div>
-</section>
-
-<section class="block dark">
-  <div class="wrap">
-    <div class="head-row">
-      <div><p class="kicker">The tough tests</p><h2>We try to break it before you can</h2></div>
-      <a class="btn btn-white" href="/security/">Our security approach {ARROW}</a>
-    </div>
-{cards([("eye", "Attacked on purpose", "About 30 attack attempts from the same Wi-Fi: wrong PINs, other computers, forged requests. All refused."),
-        ("box", "Booby-trapped files", "ZIP files that lie about their size or try to escape their folder, and a 20,000 × 20,000 pixel image. No crash, nothing written outside."),
-        ("file", "Tricky file names", "Names with hidden direction characters that disguise an app as a document are shown as they really are."),
-        ("wifi", "Real-world networks", "Open Wi-Fi without a password, mobile data, and a phone locked in the middle of a transfer."),
-        ("phone", "Many phones, many versions", "Real phones of different brands and many Android versions, checked against a 79-step test list."),
-        ("bolt", "Speed, measured", "Cold start timed on a real phone: about a third of a second.")], "cards swipe")}
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-{head_center("Made for the people using it", "Small ideas that make a big difference", "Things we built so our apps are easier and safer to use.")}
-{cards([("eye", "Learn as you go", "Every home screen tile in Wayfile has an ⓘ button that explains what it does and how to use it."),
-        ("clock", "Undo, not regret", "Copy, move, rename or delete, then take it back with one tap."),
-        ("lock", "PIN plus your OK", "A computer connects only with a one-time PIN and your approval on the phone."),
-        ("users", "Shared-computer mode", "On an internet café or school PC, the session ends by itself and the page clears."),
-        ("folder", "Added today", "Everything that arrived today in one list, wherever it was saved."),
-        ("lang", "Your language", "14 languages, with a full right-to-left layout for Arabic.")], "cards swipe")}
-    <p class="center mt"><a class="more-link" href="/wayfile/">See it in Wayfile {ARROW}</a></p>
-  </div>
-</section>
-
-<section class="block soft">
-  <div class="wrap">
-    <div class="stats">
-      <div><strong>14</strong><span>languages, including right-to-left Arabic</span></div>
-      <div><strong>79</strong><span>steps in Wayfile's written test list</span></div>
-      <div><strong>{ISSUES}</strong><span>issues found in testing, {ISSUES_NOTE}</span></div>
-      <div><strong>3</strong><span>rounds of security review before launch</span></div>
+    <div class="soon-row">
+      <a class="soon" href="/apps/#game"><span class="status-chip">PC game, in design</span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="50"/><circle cx="120" cy="120" r="80"/><circle cx="120" cy="120" r="110"/><circle class="sweep" cx="120" cy="120" r="80"/></svg><h3>Our first game</h3><p>We are making a game for PC. It is in design and testing now, and it will come to Steam.</p></a>
+      <a class="soon" href="/apps/#android"><span class="status-chip">Android, in design</span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="50"/><circle cx="120" cy="120" r="80"/><circle cx="120" cy="120" r="110"/><circle class="sweep" cx="120" cy="120" r="110" style="animation-duration:9s"/></svg><h3>A new Android app</h3><p>Our next app for Android is being designed and tested. We will share its name when it is ready.</p></a>
     </div>
   </div>
 </section>
 
 <section class="cta" id="contact">
-  <div class="wrap">
+  <div class="marquee" aria-hidden="true"><span>Design Build Translate Test Ship</span><span>Design Build Translate Test Ship</span></div>
+  <div class="wrap up">
     <h2>Let's talk</h2>
     <p>Questions, ideas, feedback or business. We read every message.</p>
-    <div class="actions" style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px">
-      <a class="btn btn-white" href="/contact/">Contact us {ARROW}</a>
-      <a class="btn btn-ghost" href="/support/">Support</a>
+    <div class="actions cat-actions">
+      <a class="btn btn-blue has-cat" href="/contact/">{peek_cat("a")}Contact us {ARROW}</a>
+      <a class="btn btn-ghost has-cat" href="/support/">{peek_cat("b")}Support</a>
     </div>
   </div>
 </section>
 """, doc=False, hero_cls="hero home")
+
+TESTS_LOG = """<section class="block soft">
+  <div class="wrap log-split">
+    <div class="up"><h2>We try to break it before you can</h2><p class="lede">What Wayfile went through before release.</p><a class="btn btn-line" href="/security/">Our security approach</a></div>
+    <ul class="log">
+      <li><span class="ok">Refused</span><div><b>Attacked on purpose</b><span>About 30 attack attempts from the same Wi-Fi: wrong PINs, other computers, forged requests. All refused.</span></div></li>
+      <li><span class="ok">No crash</span><div><b>Booby-trapped files</b><span>ZIP files that lie about their size or try to escape their folder, and a 20,000 × 20,000 pixel image. Nothing written outside.</span></div></li>
+      <li><span class="ok">Shown</span><div><b>Tricky file names</b><span>Names with hidden direction characters that disguise an app as a document are shown as they really are.</span></div></li>
+      <li><span class="ok">Passed</span><div><b>Real-world networks</b><span>Open Wi-Fi without a password, mobile data, and a phone locked in the middle of a transfer.</span></div></li>
+      <li><span class="ok">Passed</span><div><b>Many phones, many versions</b><span>Real phones of different brands and many Android versions, checked against a 79-step test list.</span></div></li>
+      <li><span class="ok">~0.3 s</span><div><b>Speed, measured</b><span>Cold start timed on a real phone: about a third of a second.</span></div></li>
+    </ul>
+  </div>
+</section>"""
 
 # ---------- Apps ----------
 page("/apps/", "Apps – AC App Labs",
@@ -459,7 +435,9 @@ page("/process/", "How we work – AC App Labs",
   </div>
 </section>
 
-<section class="block soft">
+{TESTS_LOG}
+
+<section class="block">
   <div class="wrap">
 {head_center("In numbers", "Wayfile's road to release")}
     <div class="stats">
@@ -726,6 +704,36 @@ RS_SHOWCASE = """<div class="showcase-band"><div class="wrap showcase" id="close
   </div>
 </div></div>"""
 
+# Rackside front panel demo: 24 copper ports and 4 fiber slots with made-up states, read on hover.
+RS_PLAN = "busy link busy off link busy err link off busy link off link busy flap link off off busy link link off busy link".split()
+RS_SFP = ["busy", "link", "off", "off"]
+RS_WORDS = {
+    "link": ["Linked", "A cable is in and the link is up, <em>1 Gbit/s, full duplex.</em>"],
+    "busy": ["Linked, busy", "Traffic is passing right now. <em>The activity light flickers with it.</em>"],
+    "err": ["Errors growing", "Errors keep rising on this port. <em>Check the cable or the patch panel first.</em>"],
+    "flap": ["Just reconnected", "The link dropped and came back a moment ago. <em>Worth watching if it repeats.</em>"],
+    "off": ["No cable", "Nothing is plugged in, or the device on the other end is off."],
+    "fiber": ["", "Fiber light <em>−5.2 dBm</em>, healthy."],
+}
+import json as _json, html as _h
+def _port(n, st, fiber=False):
+    label = f"SFP {n}" if fiber else f"Port {n}"
+    f = ' data-fiber="1"' if fiber else ""
+    return f'<button class="port" data-s="{st}"{f} aria-label="{label}"><i class="l"></i><i class="a"></i><span class="n">{"SFP " if fiber else ""}{n}</span></button>'
+RS_PANEL = f"""<section class="block" id="panel">
+  <div class="wrap">
+    <div class="head-center up"><h2>Every port, read at a glance</h2><p>This is the kind of front panel Rackside draws from a live switch over SNMP. Point at a port, or tap it, to read it the way Rackside does.</p></div>
+    <div class="chassis" data-words="{_h.escape(_json.dumps(RS_WORDS, ensure_ascii=False))}">
+      <i class="ear ear-l"></i><i class="ear ear-r"></i>
+      <div class="chassis-top"><span>24-port managed switch, demo data</span><span class="pwr">Power</span></div>
+      <div class="bank"><div class="cu">{"".join(_port(i + 1, st) for i, st in enumerate(RS_PLAN))}</div><div class="fi">{"".join(_port(25 + i, st, True) for i, st in enumerate(RS_SFP))}</div></div>
+      <div class="readout" aria-live="polite"><b>Port 1</b><span></span></div>
+    </div>
+    <ul class="legend"><li class="lg">Linked</li><li class="lg">Busy, the activity light flickers</li><li class="lr">Errors growing</li><li class="ly">Just reconnected</li><li>No cable</li></ul>
+    <p class="panel-note">Demo data, not a real device. On a live switch Rackside only reads, and changes nothing.</p>
+  </div>
+</section>"""
+
 RS_BRANDS = ["Cisco", "Huawei", "Moxa", "Planet", "HP / Aruba", "TP-Link", "D-Link", "Hirschmann", "Siemens", "MikroTik", "Ubiquiti"]
 
 page("/rackside/", "Rackside – Network field kit for Windows",
@@ -789,6 +797,8 @@ page("/rackside/", "Rackside – Network field kit for Windows",
     <p class="center mt" style="color:var(--muted)">Screenshots show demo data. The interface is in Turkish for now.</p>
   </div>
 </section>
+
+{RS_PANEL}
 
 <section class="block soft" id="safe">
   <div class="wrap split">

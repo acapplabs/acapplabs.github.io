@@ -11,8 +11,9 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=19">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -21,13 +22,6 @@
   <symbol id="left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
-
-<div class="infobar">
-  <div class="wrap">
-    <span><span class="dot"></span>Wayfile is coming soon to Google Play · <a href="/wayfile/">Learn more</a></span>
-    <ul><li><a href="/support/">Support</a></li><li><a href="/wayfile/privacy/">Privacy</a></li></ul>
-  </div>
-</div>
 
 <header class="nav">
   <div class="wrap">
@@ -55,7 +49,7 @@
 </header>
 
 <section class="page-hero tall">
-  <div class="galaxy" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="swirl"></i><b></b></div>
+  <canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <img class="app-icon flat" src="/assets/rackside.png" alt="" width="88" height="88">
     <h1>Rackside</h1>
@@ -144,6 +138,20 @@
   </div>
 </section>
 
+<section class="block" id="panel">
+  <div class="wrap">
+    <div class="head-center up"><h2>Every port, read at a glance</h2><p>This is the kind of front panel Rackside draws from a live switch over SNMP. Point at a port, or tap it, to read it the way Rackside does.</p></div>
+    <div class="chassis" data-words="{&quot;link&quot;: [&quot;Linked&quot;, &quot;A cable is in and the link is up, &lt;em&gt;1 Gbit/s, full duplex.&lt;/em&gt;&quot;], &quot;busy&quot;: [&quot;Linked, busy&quot;, &quot;Traffic is passing right now. &lt;em&gt;The activity light flickers with it.&lt;/em&gt;&quot;], &quot;err&quot;: [&quot;Errors growing&quot;, &quot;Errors keep rising on this port. &lt;em&gt;Check the cable or the patch panel first.&lt;/em&gt;&quot;], &quot;flap&quot;: [&quot;Just reconnected&quot;, &quot;The link dropped and came back a moment ago. &lt;em&gt;Worth watching if it repeats.&lt;/em&gt;&quot;], &quot;off&quot;: [&quot;No cable&quot;, &quot;Nothing is plugged in, or the device on the other end is off.&quot;], &quot;fiber&quot;: [&quot;&quot;, &quot;Fiber light &lt;em&gt;−5.2 dBm&lt;/em&gt;, healthy.&quot;]}">
+      <i class="ear ear-l"></i><i class="ear ear-r"></i>
+      <div class="chassis-top"><span>24-port managed switch, demo data</span><span class="pwr">Power</span></div>
+      <div class="bank"><div class="cu"><button class="port" data-s="busy" aria-label="Port 1"><i class="l"></i><i class="a"></i><span class="n">1</span></button><button class="port" data-s="link" aria-label="Port 2"><i class="l"></i><i class="a"></i><span class="n">2</span></button><button class="port" data-s="busy" aria-label="Port 3"><i class="l"></i><i class="a"></i><span class="n">3</span></button><button class="port" data-s="off" aria-label="Port 4"><i class="l"></i><i class="a"></i><span class="n">4</span></button><button class="port" data-s="link" aria-label="Port 5"><i class="l"></i><i class="a"></i><span class="n">5</span></button><button class="port" data-s="busy" aria-label="Port 6"><i class="l"></i><i class="a"></i><span class="n">6</span></button><button class="port" data-s="err" aria-label="Port 7"><i class="l"></i><i class="a"></i><span class="n">7</span></button><button class="port" data-s="link" aria-label="Port 8"><i class="l"></i><i class="a"></i><span class="n">8</span></button><button class="port" data-s="off" aria-label="Port 9"><i class="l"></i><i class="a"></i><span class="n">9</span></button><button class="port" data-s="busy" aria-label="Port 10"><i class="l"></i><i class="a"></i><span class="n">10</span></button><button class="port" data-s="link" aria-label="Port 11"><i class="l"></i><i class="a"></i><span class="n">11</span></button><button class="port" data-s="off" aria-label="Port 12"><i class="l"></i><i class="a"></i><span class="n">12</span></button><button class="port" data-s="link" aria-label="Port 13"><i class="l"></i><i class="a"></i><span class="n">13</span></button><button class="port" data-s="busy" aria-label="Port 14"><i class="l"></i><i class="a"></i><span class="n">14</span></button><button class="port" data-s="flap" aria-label="Port 15"><i class="l"></i><i class="a"></i><span class="n">15</span></button><button class="port" data-s="link" aria-label="Port 16"><i class="l"></i><i class="a"></i><span class="n">16</span></button><button class="port" data-s="off" aria-label="Port 17"><i class="l"></i><i class="a"></i><span class="n">17</span></button><button class="port" data-s="off" aria-label="Port 18"><i class="l"></i><i class="a"></i><span class="n">18</span></button><button class="port" data-s="busy" aria-label="Port 19"><i class="l"></i><i class="a"></i><span class="n">19</span></button><button class="port" data-s="link" aria-label="Port 20"><i class="l"></i><i class="a"></i><span class="n">20</span></button><button class="port" data-s="link" aria-label="Port 21"><i class="l"></i><i class="a"></i><span class="n">21</span></button><button class="port" data-s="off" aria-label="Port 22"><i class="l"></i><i class="a"></i><span class="n">22</span></button><button class="port" data-s="busy" aria-label="Port 23"><i class="l"></i><i class="a"></i><span class="n">23</span></button><button class="port" data-s="link" aria-label="Port 24"><i class="l"></i><i class="a"></i><span class="n">24</span></button></div><div class="fi"><button class="port" data-s="busy" data-fiber="1" aria-label="SFP 25"><i class="l"></i><i class="a"></i><span class="n">SFP 25</span></button><button class="port" data-s="link" data-fiber="1" aria-label="SFP 26"><i class="l"></i><i class="a"></i><span class="n">SFP 26</span></button><button class="port" data-s="off" data-fiber="1" aria-label="SFP 27"><i class="l"></i><i class="a"></i><span class="n">SFP 27</span></button><button class="port" data-s="off" data-fiber="1" aria-label="SFP 28"><i class="l"></i><i class="a"></i><span class="n">SFP 28</span></button></div></div>
+      <div class="readout" aria-live="polite"><b>Port 1</b><span></span></div>
+    </div>
+    <ul class="legend"><li class="lg">Linked</li><li class="lg">Busy, the activity light flickers</li><li class="lr">Errors growing</li><li class="ly">Just reconnected</li><li>No cable</li></ul>
+    <p class="panel-note">Demo data, not a real device. On a live switch Rackside only reads, and changes nothing.</p>
+  </div>
+</section>
+
 <section class="block soft" id="safe">
   <div class="wrap split">
     <div>
@@ -195,6 +203,6 @@
   <div class="wrap fbottom">© <span id="y">2026</span> AC App Labs. All rights reserved.</div>
 </footer>
 
-<script src="/assets/site.js?v=10"></script>
+<script src="/assets/site.js?v=19"></script>
 </body>
 </html>
