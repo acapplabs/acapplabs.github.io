@@ -2,10 +2,15 @@
 # Usage: python -I tools/build_pages.py <this repo> <app repo>/tasarim
 # Legal texts come from the app repo (tasarim/*.md), the library list from its assets.
 import pathlib, re, sys
+sys.dont_write_bytecode = True
+from urllib.parse import quote, unquote
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import i18n
+from tr_strings import TR
 
 ROOT = pathlib.Path(sys.argv[1])
 TASARIM = pathlib.Path(sys.argv[2])
-V = "19"  # bump when site.css or site.js change, so browsers drop cached copies
+V = "21"  # bump when site.css or site.js change, so browsers drop cached copies
 
 # Issue counts come straight from the app's test list, so the site never shows a stale number.
 _issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-8").split("## Bulunan hatalar", 1)[1].splitlines()
@@ -13,6 +18,11 @@ _issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-
 ISSUES = len(_issue_rows)
 RESOLVED = sum(not l.rstrip().rstrip("|").split("|")[-1].strip().startswith("Açık") for l in _issue_rows)
 ISSUES_NOTE = f"{RESOLVED} already fixed or settled" if RESOLVED < ISSUES else "each fixed or explained"
+ISSUES_NOTE_TR = f"{RESOLVED} tanesi çözüldü ya da netleşti" if RESOLVED < ISSUES else "hepsi çözüldü ya da açıklandı"
+TR.update({
+    f"<strong>{ISSUES}</strong><span>issues logged in testing, {ISSUES_NOTE}</span>": f"<strong>{ISSUES}</strong><span>sorun testte kayda geçti, {ISSUES_NOTE_TR}</span>",
+    f"<strong>{ISSUES}</strong><span>issues logged, {ISSUES_NOTE}</span>": f"<strong>{ISSUES}</strong><span>sorun kayda geçti, {ISSUES_NOTE_TR}</span>",
+})
 
 HEAD = """<!doctype html>
 <html lang="{lang}">
@@ -29,6 +39,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={v}">
+{alternates}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -46,6 +57,7 @@ HEAD = """<!doctype html>
 {nav}
     </ul>
     <a class="btn btn-blue" href="/contact/">Get in touch</a>
+    {switch}
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -131,13 +143,81 @@ def subnav(current):
     return f'<nav class="subnav" aria-label="Wayfile"><div class="wrap"><span class="subnav-title"><img src="/assets/wayfile.png" alt="" width="24" height="24">Wayfile</span>{links}</div></nav>\n'
 
 
+# ---------- Languages ----------
+# English is the default at the root. Every page also gets a Turkish twin under /tr/, made by translating
+# the built English page segment by segment (tools/i18n.py, strings in tools/tr_strings.py).
+# Wayfile's privacy policy and terms are written in Turkish by hand and live at .../tr/ instead.
+SITE = "https://acapplabs.com"
+TR_PAGES = {"/", "/apps/", "/about/", "/process/", "/security/", "/wayfile/", "/rackside/", "/support/", "/contact/",
+            "/wayfile/help/", "/wayfile/licenses/"}
+HAND_TR = {"/wayfile/privacy/": "/wayfile/privacy/tr/", "/wayfile/terms/": "/wayfile/terms/tr/"}
+MISSING = []
+
+
+def tr_path(p):
+    base, hash_, frag = p.partition("#")
+    if base in HAND_TR:
+        base = HAND_TR[base]
+    elif base in TR_PAGES:
+        base = "/tr" + base
+    return base + hash_ + frag
+
+
+def en_path(p):
+    for en, tr in HAND_TR.items():
+        if p == tr:
+            return en
+    return p[3:] if p.startswith("/tr/") else p
+
+
+def switch(to, href):
+    label, name = ("TR", "Türkçe") if to == "tr" else ("EN", "English")
+    return f'<a class="lang-switch" href="{href}" hreflang="{to}" lang="{to}" translate="no" aria-label="{name}">{label}</a>'
+
+
+def relink(src, missing):
+    """Point a Turkish page's own links at Turkish pages, and translate mail subjects."""
+    def sub(m):
+        url = m.group(1)
+        if url.startswith("mailto:") and "?subject=" in url:
+            head, subj = url.split("?subject=", 1)
+            key = unquote(subj)
+            if key in TR:
+                return f'href="{head}?subject={quote(TR[key])}"'
+            missing.append(key)
+            return m.group(0)
+        if url.startswith("/") and not url.startswith(("/assets/", "/favicon")):
+            return f'href="{tr_path(url)}"'
+        return m.group(0)
+    return re.sub(r'(?<!class="lang-switch" )href="([^"]*)"', sub, src)   # the switch keeps its English link
+
+
 def page(path, title, desc, hero, body, lang="en", doc=True, hero_cls="page-hero"):
-    out = ROOT / path.strip("/") / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    html = HEAD.format(lang=lang, title=title, desc=desc, hero=hero.rstrip(), body=body.strip("\n"), v=V,
-                       main_cls=' class="doc"' if doc else "", columns=footer(path), nav=nav(path), hero_cls=hero_cls, subnav=subnav(path))
-    out.write_text(html, encoding="utf-8", newline="\n")
-    print("wrote", out)
+    en = en_path(path) if lang == "tr" else path
+    tr = path if lang == "tr" else tr_path(path)
+    alternates = (f'<link rel="alternate" hreflang="en" href="{SITE}{en}">\n<link rel="alternate" hreflang="tr" href="{SITE}{tr}">\n'
+                  f'<link rel="alternate" hreflang="x-default" href="{SITE}{en}">') if tr != en else ""
+
+    def render(language, sw):
+        return HEAD.format(lang=language, title=title, desc=desc, hero=hero.rstrip(), body=body.strip("\n"), v=V, alternates=alternates,
+                           switch=sw, main_cls=' class="doc"' if doc else "", columns=footer(en), nav=nav(en),
+                           hero_cls=hero_cls, subnav=subnav(en))
+
+    def write(p, html):
+        out = ROOT / p.strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8", newline="\n")
+        print("wrote", out)
+
+    if lang == "tr":
+        # Written in Turkish already: only the menus and footer need translating.
+        write(path, relink(i18n.translate(render("tr", switch("en", en)), TR, []), []))
+        return
+    write(path, render("en", switch("tr", tr) if tr != en else ""))
+    if tr != en and path in TR_PAGES:
+        miss = []
+        write(tr, relink(i18n.translate(render("tr", switch("en", en)), TR, miss), miss))
+        MISSING.extend((path, k) for k in miss)
 
 
 ICONS = {
@@ -821,7 +901,7 @@ page("/rackside/", "Rackside – Network field kit for Windows",
 <section class="block" id="brands">
   <div class="wrap">
 {head_center("Brands", "Speaks the language of 11 switch brands", "Brand names belong to their owners. Rackside is not affiliated with any of them.")}
-    <ul class="brand-chips">{"".join(f"<li>{b}</li>" for b in RS_BRANDS)}</ul>
+    <ul class="brand-chips" translate="no">{"".join(f"<li>{b}</li>" for b in RS_BRANDS)}</ul>
   </div>
 </section>
 
@@ -875,7 +955,7 @@ page("/support/", "Support – AC App Labs",
     <details class="faq"><summary>I found a security problem. What should I do?</summary>
     <p>Please tell us privately first: see <a href="/security/#report">how to report a security issue</a>.</p></details>
     <details class="faq"><summary>Which languages do you support?</summary>
-    <p>Wayfile is available in 14 languages. Our website is in English, with Turkish versions of the legal pages.</p></details>
+    <p>Wayfile is available in 14 languages. Our website is in English and Turkish.</p></details>
   </div>
 </section>
 
@@ -1055,11 +1135,25 @@ page("/wayfile/licenses/", "Wayfile – Open-source licenses",
   <p class="lead">Wayfile is built with these libraries. Thanks to their authors.</p>""",
      f"""  <p>{len(libs)} libraries, generated from the app's build. The same list, with the full license texts, is in the app under Settings &gt; About &gt; Open-source licenses.</p>
   <div class="table-wrap"><table class="lib-table">
-    <tr><th>Library</th><th>Version</th><th>License</th></tr>
+    <thead><tr><th>Library</th><th>Version</th><th>License</th></tr></thead>
+    <tbody translate="no">
 {chr(10).join(rows)}
+    </tbody>
   </table></div>
   <h2>Notices</h2>
+  <div translate="no">
 {notice_html}
+  </div>
   <h2>License texts</h2>
-  <p><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> · <a href="https://opensource.org/license/mit">MIT License</a> · <a href="https://opensource.org/license/bsd-3-clause">BSD 3-Clause License</a></p>
+  <p translate="no"><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> · <a href="https://opensource.org/license/mit">MIT License</a> · <a href="https://opensource.org/license/bsd-3-clause">BSD 3-Clause License</a></p>
 """)
+
+
+# Report every English string that still has no Turkish translation.
+if MISSING:
+    seen = set()
+    for path, k in MISSING:
+        if k not in seen:
+            seen.add(k)
+            print("MISSING TR", path, repr(k))
+    print(len(seen), "strings still need Turkish")

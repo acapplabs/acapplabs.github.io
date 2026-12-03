@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rackside – Windows için ağ saha kiti</title>
+<meta name="description" content="Rackside, Windows için hepsi bir arada ağ saha kiti: 11 marka için switch bilgisi, dahili SSH, Telnet ve konsol terminali, canlı switch portları, DHCP ve ping araçları, tek tıkla bilgisayar onarımları. Kurulum yok, internet gerekmez.">
+<meta name="theme-color" content="#08104a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/studio-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=21">
+<link rel="alternate" hreflang="en" href="https://acapplabs.com/rackside/">
+<link rel="alternate" hreflang="tr" href="https://acapplabs.com/tr/rackside/">
+<link rel="alternate" hreflang="x-default" href="https://acapplabs.com/rackside/">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/tr/"><img src="/assets/studio-logo.svg" alt="" width="34" height="34">AC App Labs</a>
+    <ul class="menu" id="menu">
+      <li><a href="/tr/">Ana sayfa</a></li>
+      <li>
+        <button aria-expanded="false" aria-controls="mega" aria-current="page">Uygulamalar <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="mega" id="mega">
+          <a href="/tr/wayfile/"><img src="/assets/wayfile.png" alt=""><span><b>Wayfile</b><small>Android için dosya yöneticisi</small></span><span class="tag">Yakında</span></a>
+          <a href="/tr/rackside/"><img src="/assets/rackside-small.png" alt=""><span><b>Rackside</b><small>Windows için ağ saha kiti</small></span><span class="tag">Yakında</span></a>
+          <a href="/tr/apps/#game"><span class="slot" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></span><span><b>PC oyunu</b><small>Yakında Steam'de</small></span><span class="tag">Tasarımda</span></a> <a href="/tr/apps/#android"><span class="slot" aria-hidden="true">+</span><span><b>Yeni Android uygulaması</b><small>Tasarım ve test</small></span><span class="tag">Tasarımda</span></a> <a href="/tr/apps/"><span class="slot" aria-hidden="true">≡</span><span><b>Tüm uygulamalar</b><small>Yaptığımız her şey</small></span><span></span></a>
+        </div>
+      </li>
+      <li><a href="/tr/about/">Stüdyo</a></li>
+      <li><a href="/tr/process/">Nasıl çalışıyoruz</a></li>
+      <li><a href="/tr/security/">Güvenlik</a></li>
+      <li><a href="/tr/support/">Destek <span class="badge-new">SSS</span></a></li>
+    </ul>
+    <a class="btn btn-blue" href="/tr/contact/">Bize ulaşın</a>
+    <a class="lang-switch" href="/rackside/" hreflang="en" lang="en" translate="no" aria-label="English">EN</a>
+    <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero tall">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="app-icon flat" src="/assets/rackside.png" alt="" width="88" height="88">
+    <h1>Rackside</h1>
+    <p class="lead">Cebinize sığan ağ saha kiti. Herhangi bir rack kabine gidin, kabloyu takın ve ilk ping'den son porta kadar ne yapacağınızı tam olarak bilin.</p>
+    <span class="status">Saha testinde · Windows 10 ve 11</span>
+  </div>
+</section>
+
+<main>
+<div class="showcase-band"><div class="wrap showcase" id="closer">
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-title"><img src="/assets/rackside.png" alt="" width="44" height="44"><div><b>Rackside'a yakından bakış</b><small>Ne işe yaradığını görmek için bir numaraya dokunun</small></div></div>
+      <div class="seg" role="tablist">
+        <button role="tab" aria-selected="true" data-view="v-guide">Switch el kitabı</button>
+        <button role="tab" aria-selected="false" data-view="v-panel">Ön panel</button>
+      </div>
+    </div>
+    <div class="view wide" id="v-guide">
+      <div class="screen">
+        <img src="/assets/rackside-workshop.jpg" alt="Moxa el kitabı açıkken Rackside switch atölyesi" width="1320" height="860">
+        <button class="hot" data-i="1" style="left:20%;top:19.5%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:29%;top:31.6%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:9%;top:49.5%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:44%;top:64%" aria-label="4">4</button>
+      </div>
+      <ol class="notes">
+        <li><button data-i="1"><span class="n">01</span><span><b>Markayı seçin</b><span class="t">Komutlar, port adları, ışıklar ve çözümler hep ona göre gelir.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Altı araç, tek yer</b><span class="t">El kitabı, arızalar, bağlantı, DHCP, ping taraması, ön panel.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Fabrika bilgileri</b><span class="t">Varsayılan IP, giriş bilgileri, konsol hızı ve sıfırlama yolu.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>İşe göre komutlar</b><span class="t">Boşlukları doldurun, switch'e gönderin ya da kopyalayın.</span></span></button></li>
+      </ol>
+    </div>
+    <div class="view wide" id="v-panel" hidden>
+      <div class="screen">
+        <img src="/assets/rackside-panel.jpg" alt="Rackside bir switch&#x27;in portlarını canlı gösterirken" width="1320" height="860">
+        <button class="hot" data-i="1" style="left:43%;top:46.5%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:17%;top:54.8%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:16%;top:64.5%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:48%;top:75%" aria-label="4">4</button>
+      </div>
+      <ol class="notes">
+        <li><button data-i="1"><span class="n">01</span><span><b>Yalnızca okur</b><span class="t">Switch'i SNMP ile okur, üzerinde hiçbir şeyi değiştirmez.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Bu cihaz kim?</b><span class="t">Ad, model ve yazılım sürümü, doğrudan cihazdan.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Portlar bir bakışta</b><span class="t">Bağlı, yoğun, hatalı, yeni bağlandı ya da kablo yok.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Bir porta tıklayın</b><span class="t">Ayrıntıları ve o porta ait komutlar.</span></span></button></li>
+      </ol>
+    </div>
+  </div>
+</div></div>
+
+<section class="block">
+  <div class="wrap intro">
+    <div><p class="kicker">Neden Rackside</p><h2>Koca bir alet çantası yerine tek araç</h2></div>
+    <div>
+      <p class="big">Bir switch el kitabı, bir terminal, bir ağ tarayıcı, bir DHCP planlayıcı ve bir bilgisayar onarım kiti; hepsi tek pencerede birlikte çalışıyor.</p>
+      <p>Markayı bir kez seçin, her şey ona uyum sağlasın: komutlar, port adları, her ışığın anlamı ve sorunu gidermenin adımları. Kılavuz aramak yok, forum başlıkları yok, tahmin yok. Bir dizüstü bilgisayara ya da USB belleğe açın ve hazırsınız; hiç internet olmayan bir kabin odasında bile.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="features">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Neler yapar</p><h2>Tanımadığınız bir switch'ten çalışan bir ağa</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Ayrıntıları görmek için bir karta dokunun.</p></div>
+    <div class="more-grid">
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h10"/><circle cx="8" cy="8" r=".6"/><circle cx="8" cy="12" r=".6"/><circle cx="8" cy="16" r=".6"/></svg></span><span><b>Switch bilgisi, içinde hazır</b><small>11 marka, fabrika ayarlarından çözümlere.</small></span></summary><div class="more-body"><ul><li>Varsayılan IP, giriş bilgileri, web adresi, konsol hızı ve sıfırlama adımları bir bakışta.</li><li>Güncel ve eski model serileri yan yana, nesiller arasında nelerin değiştiğiyle birlikte.</li><li>İşe göre sıralanmış 228 hazır komut. Ayarları değiştiren komutlar açıkça işaretli.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></svg></span><span><b>Daha akıllı bir terminal</b><small>SSH, Telnet ve konsol kablosu tek yerde.</small></span></summary><div class="more-body"><ul><li>Uzun --More-- çıktıları kendiliğinden kayar.</li><li>El kitabındaki her komutu değerleriniz doldurulmuş olarak gönderin.</li><li>Tek tıkla her oturumun tam kaydını tutun.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Doğru switch olduğundan emin</b><small>Adım adım bağlantı kontrolü.</small></span></summary><div class="more-body"><ul><li>Ping, yönetim portları, MAC adresinden üretici, SNMP kimliği ve giriş başlığı; saniyeler içinde.</li><li>Cihaz beklediğiniz marka değilse sizi anında uyarır.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span><b>Switch sağlığı bir bakışta</b><small>Port hataları, fiber ışık ve ring durumu, canlı.</small></span></summary><div class="more-body"><ul><li>Artan hatalar ve az önce düşen portlar renkle hemen göze çarpar.</li><li>dBm cinsinden fiber ışık, sıcaklık ve spanning tree durumu.</li><li>Yapılandırmayı SSH ya da TFTP ile yedekleyin, istediğiniz iki sürümü satır satır karşılaştırın.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg></span><span><b>Günlük kabin araçları</b><small>DHCP, flush ve ping taraması, ne zaman isterseniz hazır.</small></span></summary><div class="more-body"><ul><li>Bir DHCP havuzu planlayın, switch'inize uygun komutları hazır alın.</li><li>Bir bilgisayarın adres alıp almadığını görün, ardından release, renew ve DNS flush yapın.</li><li>Bütün bir aralığa tek seferde ping atın, kimlerin yanıt verdiğini MAC adresi ve üreticisiyle görün.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7M9.5 15v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg></span><span><b>Ve çevresindeki her bilgisayar</b><small>Günlük Windows sorunlarına tek tıkla çözüm.</small></span></summary><div class="more-body"><ul><li>IP ayarları, paylaşılan klasörler, yazıcılar, Outlook, kullanıcılar ve USB depolama.</li><li>Tek tıkla tam sağlık kontrolü; ayrıca sürücü, disk alanı ve donanım envanteri raporları.</li><li>Ağdaki bilgisayarları bulun ve uzaktan yönetin.</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="screens">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Ekranlar</p><h2>Bir şeyler çalışmadığında en iyi hâlinde</h2></div>
+    <div class="shots">
+      <figure class="shot-card"><img src="/assets/rackside-crisis.jpg" alt="Bir Moxa switch için adımlar ve komutlar içeren arıza kartları" width="1320" height="860" loading="lazy">
+        <figcaption><b>Arızalar ve acil durumlar</b>Kopan bir ring'den unutulan parolaya ya da adres alamayan bilgisayarlara kadar 33 gerçek senaryo; her biri net adımlar ve hazır komutlarla.</figcaption></figure>
+      <figure class="shot-card"><img src="/assets/rackside-lights.jpg" alt="Her switch ışığının ne anlama geldiğini gösteren ışık simülatörü" width="420" height="324" loading="lazy">
+        <figcaption><b>Işıkları bir uzman gibi okuyun</b>Her markanın ışıkları gerçek cihazdaki gibi yanıp söner: sağlıklı, yoğun, sorunlu ya da sönük. Bir durum seçin ve her ışığın size ne söylediğini görün.</figcaption></figure>
+    </div>
+    <p class="center mt" style="color:var(--muted)">Ekran görüntülerinde demo veri var. Arayüz şimdilik Türkçe.</p>
+  </div>
+</section>
+
+<section class="block" id="panel">
+  <div class="wrap">
+    <div class="head-center up"><h2>Her port, bir bakışta okunur</h2><p>Rackside canlı bir switch'ten SNMP ile böyle bir ön panel çizer. Rackside'ın okuduğu gibi okumak için bir portun üzerine gelin ya da dokunun.</p></div>
+    <div class="chassis" data-words="{&quot;link&quot;: [&quot;Bağlı&quot;, &quot;Kablo takılı ve bağlantı açık, &lt;em&gt;1 Gbit/s, tam çift yönlü.&lt;/em&gt;&quot;], &quot;busy&quot;: [&quot;Bağlı, yoğun&quot;, &quot;Şu an trafik geçiyor. &lt;em&gt;Etkinlik ışığı onunla birlikte titrer.&lt;/em&gt;&quot;], &quot;err&quot;: [&quot;Hatalar artıyor&quot;, &quot;Bu portta hatalar artmaya devam ediyor. &lt;em&gt;Önce kabloyu ya da patch paneli kontrol edin.&lt;/em&gt;&quot;], &quot;flap&quot;: [&quot;Yeni bağlandı&quot;, &quot;Bağlantı az önce düşüp geri geldi. &lt;em&gt;Tekrarlarsa takip etmeye değer.&lt;/em&gt;&quot;], &quot;off&quot;: [&quot;Kablo yok&quot;, &quot;Hiçbir şey takılı değil ya da diğer uçtaki cihaz kapalı.&quot;], &quot;fiber&quot;: [&quot;&quot;, &quot;Fiber ışık &lt;em&gt;−5.2 dBm&lt;/em&gt;, sağlıklı.&quot;]}">
+      <i class="ear ear-l"></i><i class="ear ear-r"></i>
+      <div class="chassis-top"><span>24 portlu yönetilebilir switch, demo veri</span><span class="pwr">Güç</span></div>
+      <div class="bank"><div class="cu"><button class="port" data-s="busy" aria-label="Port 1"><i class="l"></i><i class="a"></i><span class="n">1</span></button><button class="port" data-s="link" aria-label="Port 2"><i class="l"></i><i class="a"></i><span class="n">2</span></button><button class="port" data-s="busy" aria-label="Port 3"><i class="l"></i><i class="a"></i><span class="n">3</span></button><button class="port" data-s="off" aria-label="Port 4"><i class="l"></i><i class="a"></i><span class="n">4</span></button><button class="port" data-s="link" aria-label="Port 5"><i class="l"></i><i class="a"></i><span class="n">5</span></button><button class="port" data-s="busy" aria-label="Port 6"><i class="l"></i><i class="a"></i><span class="n">6</span></button><button class="port" data-s="err" aria-label="Port 7"><i class="l"></i><i class="a"></i><span class="n">7</span></button><button class="port" data-s="link" aria-label="Port 8"><i class="l"></i><i class="a"></i><span class="n">8</span></button><button class="port" data-s="off" aria-label="Port 9"><i class="l"></i><i class="a"></i><span class="n">9</span></button><button class="port" data-s="busy" aria-label="Port 10"><i class="l"></i><i class="a"></i><span class="n">10</span></button><button class="port" data-s="link" aria-label="Port 11"><i class="l"></i><i class="a"></i><span class="n">11</span></button><button class="port" data-s="off" aria-label="Port 12"><i class="l"></i><i class="a"></i><span class="n">12</span></button><button class="port" data-s="link" aria-label="Port 13"><i class="l"></i><i class="a"></i><span class="n">13</span></button><button class="port" data-s="busy" aria-label="Port 14"><i class="l"></i><i class="a"></i><span class="n">14</span></button><button class="port" data-s="flap" aria-label="Port 15"><i class="l"></i><i class="a"></i><span class="n">15</span></button><button class="port" data-s="link" aria-label="Port 16"><i class="l"></i><i class="a"></i><span class="n">16</span></button><button class="port" data-s="off" aria-label="Port 17"><i class="l"></i><i class="a"></i><span class="n">17</span></button><button class="port" data-s="off" aria-label="Port 18"><i class="l"></i><i class="a"></i><span class="n">18</span></button><button class="port" data-s="busy" aria-label="Port 19"><i class="l"></i><i class="a"></i><span class="n">19</span></button><button class="port" data-s="link" aria-label="Port 20"><i class="l"></i><i class="a"></i><span class="n">20</span></button><button class="port" data-s="link" aria-label="Port 21"><i class="l"></i><i class="a"></i><span class="n">21</span></button><button class="port" data-s="off" aria-label="Port 22"><i class="l"></i><i class="a"></i><span class="n">22</span></button><button class="port" data-s="busy" aria-label="Port 23"><i class="l"></i><i class="a"></i><span class="n">23</span></button><button class="port" data-s="link" aria-label="Port 24"><i class="l"></i><i class="a"></i><span class="n">24</span></button></div><div class="fi"><button class="port" data-s="busy" data-fiber="1" aria-label="SFP 25"><i class="l"></i><i class="a"></i><span class="n">SFP 25</span></button><button class="port" data-s="link" data-fiber="1" aria-label="SFP 26"><i class="l"></i><i class="a"></i><span class="n">SFP 26</span></button><button class="port" data-s="off" data-fiber="1" aria-label="SFP 27"><i class="l"></i><i class="a"></i><span class="n">SFP 27</span></button><button class="port" data-s="off" data-fiber="1" aria-label="SFP 28"><i class="l"></i><i class="a"></i><span class="n">SFP 28</span></button></div></div>
+      <div class="readout" aria-live="polite"><b>Port 1</b><span></span></div>
+    </div>
+    <ul class="legend"><li class="lg">Bağlı</li><li class="lg">Yoğun, etkinlik ışığı titriyor</li><li class="lr">Hatalar artıyor</li><li class="ly">Yeni bağlandı</li><li>Kablo yok</li></ul>
+    <p class="panel-note">Demo veri, gerçek bir cihaz değil. Canlı bir switch'te Rackside yalnızca okur, hiçbir şeyi değiştirmez.</p>
+  </div>
+</section>
+
+<section class="block soft" id="safe">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Canlı ağda güvenli</p>
+      <h2>Önce bakar, yalnızca siz söyleyince değiştirir</h2>
+      <ul class="ticks">
+        <li>Kontroller, ön panel, sağlık ve ping yalnızca okur. Switch'te hiçbir şey değişmez.</li>
+        <li>Ayar değiştiren her komut onayınızı bekler; sıfırlama ya da silme komutları sizi iki kez uyarır.</li>
+        <li>Yeni bir switch'e ulaşmak için verilen geçici IP önce çakışmaya karşı kontrol edilir ve sonra kendiliğinden kaldırılır.</li>
+        <li>Switch parolaları Windows'un kendi Kimlik Bilgileri Yöneticisi'nde kalır.</li>
+        <li>Hesap yok, bulut yok, hiçbir yere bir şey gönderilmez.</li>
+      </ul>
+    </div>
+    <figure class="shot-card"><img src="/assets/rackside-verify.jpg" alt="Adım adım bağlantı kontrolü sonuçları" width="430" height="292" loading="lazy">
+      <figcaption><b>Bağlantı kontrolü</b>Tek bir komut yazmadan önce doğru switch ile konuştuğunuzu bilin; sonunda net bir karar alırsınız.</figcaption></figure>
+  </div>
+</section>
+
+<section class="block" id="brands">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Markalar</p><h2>11 switch markasının dilini konuşur</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Marka adları sahiplerine aittir. Rackside'ın hiçbiriyle bağlantısı yoktur.</p></div>
+    <ul class="brand-chips" translate="no"><li>Cisco</li><li>Huawei</li><li>Moxa</li><li>Planet</li><li>HP / Aruba</li><li>TP-Link</li><li>D-Link</li><li>Hirschmann</li><li>Siemens</li><li>MikroTik</li><li>Ubiquiti</li></ul>
+  </div>
+</section>
+
+<section class="block soft">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Ayrıntılar</p><h2>Bilmekte fayda var</h2></div>
+    <div class="facts-row">
+      <div><strong>Windows 10 ve 11</strong><span>64 bit. Kurulum yok: zip'ten çıkarın ve çalıştırın, USB bellekten bile.</span></div>
+      <div><strong>İnternetsiz çalışır</strong><span>Her el kitabı ve her araç internet olmadan çalışır.</span></div>
+      <div><strong>Saha testinde</strong><span>Şu an gerçek switch'lerde kendini kanıtlıyor. Arayüz şimdilik Türkçe.</span></div>
+    </div>
+    <p class="center mt"><a class="more-link" href="/tr/contact/">Sorunuz mu var ya da erken erişim mi istiyorsunuz? Bize ulaşın <svg class="arrow"><use href="#arr"/></svg></a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="/tr/"><img src="/assets/studio-logo.svg" alt="" width="34" height="34">AC App Labs</a>
+      <p>Telefonlar ve bilgisayarlar için sade, gizliliğe saygılı uygulamalar yapan bağımsız bir yazılım stüdyosu.</p>
+    </div>
+    <div><h4>Uygulamalar</h4><ul><li><a href="/tr/wayfile/">Wayfile</a></li><li><a href="/tr/rackside/" aria-current="page">Rackside</a></li><li><a href="/tr/apps/#game">PC oyunu</a></li><li><a href="/tr/apps/#android">Yeni Android uygulaması</a></li><li><a href="/tr/apps/">Tüm uygulamalar</a></li></ul></div>
+    <div><h4>Stüdyo</h4><ul><li><a href="/tr/about/">Stüdyo hakkında</a></li><li><a href="/tr/process/">Nasıl çalışıyoruz</a></li><li><a href="/tr/security/">Güvenlik</a></li><li><a href="/tr/support/">Destek</a></li><li><a href="/tr/contact/">İletişim</a></li></ul></div>
+    <div><h4>Yasal</h4><ul><li><a href="/wayfile/privacy/tr/">Gizlilik politikası</a></li><li><a href="/wayfile/terms/tr/">Kullanım koşulları</a></li><li><a href="/tr/wayfile/licenses/">Lisanslar</a></li></ul></div>
+  </div>
+  <div class="wrap fbottom">© <span id="y">2026</span> AC App Labs. Tüm hakları saklıdır.</div>
+</footer>
+
+<script src="/assets/site.js?v=21"></script>
+</body>
+</html>

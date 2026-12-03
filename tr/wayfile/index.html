@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfile – Android için dosya yöneticisi</title>
+<meta name="description" content="Wayfile, Android için bir dosya yöneticisi: dosyalarınızda gezinin ve düzenleyin, yer açın, dosyaları Wi-Fi ile bilgisayarınıza ya da NAS&#x27;ınıza gönderin. Dosyalarınız cihazınızda kalır.">
+<meta name="theme-color" content="#08104a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/studio-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=21">
+<link rel="alternate" hreflang="en" href="https://acapplabs.com/wayfile/">
+<link rel="alternate" hreflang="tr" href="https://acapplabs.com/tr/wayfile/">
+<link rel="alternate" hreflang="x-default" href="https://acapplabs.com/wayfile/">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/tr/"><img src="/assets/studio-logo.svg" alt="" width="34" height="34">AC App Labs</a>
+    <ul class="menu" id="menu">
+      <li><a href="/tr/">Ana sayfa</a></li>
+      <li>
+        <button aria-expanded="false" aria-controls="mega" aria-current="page">Uygulamalar <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="mega" id="mega">
+          <a href="/tr/wayfile/"><img src="/assets/wayfile.png" alt=""><span><b>Wayfile</b><small>Android için dosya yöneticisi</small></span><span class="tag">Yakında</span></a>
+          <a href="/tr/rackside/"><img src="/assets/rackside-small.png" alt=""><span><b>Rackside</b><small>Windows için ağ saha kiti</small></span><span class="tag">Yakında</span></a>
+          <a href="/tr/apps/#game"><span class="slot" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.8" r="1"/></svg></span><span><b>PC oyunu</b><small>Yakında Steam'de</small></span><span class="tag">Tasarımda</span></a> <a href="/tr/apps/#android"><span class="slot" aria-hidden="true">+</span><span><b>Yeni Android uygulaması</b><small>Tasarım ve test</small></span><span class="tag">Tasarımda</span></a> <a href="/tr/apps/"><span class="slot" aria-hidden="true">≡</span><span><b>Tüm uygulamalar</b><small>Yaptığımız her şey</small></span><span></span></a>
+        </div>
+      </li>
+      <li><a href="/tr/about/">Stüdyo</a></li>
+      <li><a href="/tr/process/">Nasıl çalışıyoruz</a></li>
+      <li><a href="/tr/security/">Güvenlik</a></li>
+      <li><a href="/tr/support/">Destek <span class="badge-new">SSS</span></a></li>
+    </ul>
+    <a class="btn btn-blue" href="/tr/contact/">Bize ulaşın</a>
+    <a class="lang-switch" href="/wayfile/" hreflang="en" lang="en" translate="no" aria-label="English">EN</a>
+    <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="subnav" aria-label="Wayfile"><div class="wrap"><span class="subnav-title"><img src="/assets/wayfile.png" alt="" width="24" height="24">Wayfile</span><a href="/tr/wayfile/" aria-current="page">Genel bakış</a><a href="/wayfile/privacy/tr/">Gizlilik politikası</a><a href="/wayfile/terms/tr/">Kullanım koşulları</a><a href="/tr/wayfile/licenses/">Lisanslar</a><a href="/tr/wayfile/help/">Yardım</a></div></nav>
+
+<section class="page-hero tall">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="app-icon" src="/assets/wayfile.png" alt="" width="88" height="88">
+    <h1>Wayfile</h1>
+    <p class="lead">Bilgisayarınıza ve NAS'ınıza Wi-Fi ile aktarım yapabilen, Android için düzenli ve gizliliğe saygılı bir dosya yöneticisi.</p>
+    <span class="status">Yakında Google Play'de</span>
+  </div>
+</section>
+
+<main>
+<div class="showcase-band"><div class="wrap showcase" id="closer">
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-title"><img src="/assets/wayfile.png" alt="" width="44" height="44"><div><b>Wayfile'a yakından bakış</b><small>Ne işe yaradığını görmek için bir numaraya dokunun</small></div></div>
+      <div class="seg" role="tablist">
+        <button role="tab" aria-selected="true" data-view="v-phone">Telefon</button>
+        <button role="tab" aria-selected="false" data-view="v-pc">Bilgisayar</button>
+      </div>
+    </div>
+    <div class="view phone" id="v-phone">
+      <ol class="notes left">
+        <li><button data-i="1"><span class="n">01</span><span><b>Bilgisayarınıza hazır</b><span class="t">Dosyaları Wi-Fi ile gönderin. Kablo yok, hesap yok.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Bugün eklenenler</b><span class="t">Bugünkü indirmeler, kayıtlar ve paylaşımlar tek yerde.</span></span></button></li>
+      </ol>
+      <div class="screen">
+        <img src="/assets/wayfile-home.jpg" alt="Wayfile ana ekranı" width="540" height="1200">
+        <button class="hot" data-i="1" style="left:57%;top:6.3%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:4%;top:21%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:27%;top:52%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:5%;top:72.5%" aria-label="4">4</button>
+      </div>
+      <ol class="notes left">
+        <li><button data-i="3"><span class="n">03</span><span><b>Depolama bir bakışta</b><span class="t">Doğrudan diskten okunan gerçek boyutlar.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Türüne göre her dosya</b><span class="t">Görseller, videolar, belgeler, arşivler ve uygulamalar.</span></span></button></li>
+      </ol>
+      <ol class="notes all">
+        <li><button data-i="1"><span class="n">01</span><span><b>Bilgisayarınıza hazır</b><span class="t">Dosyaları Wi-Fi ile gönderin. Kablo yok, hesap yok.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Bugün eklenenler</b><span class="t">Bugünkü indirmeler, kayıtlar ve paylaşımlar tek yerde.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Depolama bir bakışta</b><span class="t">Doğrudan diskten okunan gerçek boyutlar.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Türüne göre her dosya</b><span class="t">Görseller, videolar, belgeler, arşivler ve uygulamalar.</span></span></button></li>
+      </ol>
+    </div>
+    <div class="view wide" id="v-pc" hidden>
+      <div class="screen">
+        <img src="/assets/wayfile-pc.jpg" alt="Bilgisayar tarayıcısında Wayfile aktarım sayfası" width="960" height="600">
+        <button class="hot" data-i="1" style="left:61%;top:13%" aria-label="1">1</button>
+        <button class="hot" data-i="2" style="left:33%;top:46%" aria-label="2">2</button>
+        <button class="hot" data-i="3" style="left:33%;top:57%" aria-label="3">3</button>
+        <button class="hot" data-i="4" style="left:33%;top:73%" aria-label="4">4</button>
+      </div>
+      <ol class="notes">
+        <li><button data-i="1"><span class="n">01</span><span><b>Sizin diliniz</b><span class="t">Sayfa tarayıcının dilini izler.</span></span></button></li>
+        <li><button data-i="2"><span class="n">02</span><span><b>Tek kullanımlık PIN</b><span class="t">Telefondan gelen altı hane, bir kez geçerli.</span></span></button></li>
+        <li><button data-i="3"><span class="n">03</span><span><b>Telefonda onaylanır</b><span class="t">Her bağlantı orada doğrulanır.</span></span></button></li>
+        <li><button data-i="4"><span class="n">04</span><span><b>Doğrudan, sunucusuz</b><span class="t">Yalnızca aynı ağda; dosyalar asla bir sunucuya gitmez.</span></span></button></li>
+      </ol>
+    </div>
+  </div>
+</div></div>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Neler yapar</p><h2>Dosyalarınızın ihtiyacı olan her şey, tek ve anlaşılır bir uygulamada</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Ayrıntıları görmek için bir karta dokunun.</p></div>
+    <div class="more-grid">
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><b>Gezinin ve düzenleyin</b><small>Her dosya ve klasör, bir bilgisayarın gösterdiği gibi.</small></span></summary><div class="more-body"><ul><li>Kopyalama ve taşıma için yan yana iki panel.</li><li>Kopyalama, taşıma, yeniden adlandırma ve silmeden sonra Geri al.</li><li>Etiketler, dosya toplamak için bir dosya sepeti ve geri yükleme yapabildiğiniz bir geri dönüşüm kutusu.</li><li>Adresini yazarak istediğiniz klasöre doğrudan gidin.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span><b>Her şeyi bulun</b><small>Adlarda ve belgelerin içindeki metinde arayın.</small></span></summary><div class="more-body"><ul><li>PDF, Word ve Excel dosyalarının metninde doğrudan telefonda arayın.</li><li>Görseller, videolar, sesler, belgeler, arşivler ve uygulamalar için kategoriler.</li><li>"Bugün eklenenler" bugün gelen her şeyi listeler.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><b>Yer açın</b><small>Telefonunuzu neyin doldurduğunu görün ve temizleyin.</small></span></summary><div class="more-body"><ul><li>Büyük dosyalar, kopyalar ve uygulama önbellekleri.</li><li>Kopyalar birbirine benzediğinde kamera kopyası asıl dosya olarak tutulur.</li><li>Fotoğrafları ve videoları paylaşmadan önce küçültün.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7M9.5 15v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg></span><span><b>Wi-Fi ile bilgisayar</b><small>Herhangi bir tarayıcıdan iki yönlü dosya gönderin.</small></span></summary><div class="more-body"><ul><li>Bilgisayara hiçbir şey kurmanız gerekmez.</li><li>Tek kullanımlık PIN ve telefonda onay.</li><li>Bütün bir klasörü tek ZIP olarak indirin; hız ve kalan süreyle canlı ilerleme.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span><span><b>NAS ve paylaşılan klasörler</b><small>Ağ depolamanızla çalışın.</small></span></summary><div class="more-body"><ul><li>SMB ağ konumlarında gezinin, yükleyin ve indirin.</li><li>Telefonunuzdaki fotoğrafları, belgeleri ve mesajlaşma medyasını yedekleyin.</li><li>Tek yönlü eşitlemeyle bir klasörü güncel tutun; bağlantı koparsa aktarım kaldığı yerden sürer.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span><b>Arşivler ve kişi kartları</b><small>ZIP dosyaları ve .vcf kartları uygulamanın içinde açılır.</small></span></summary><div class="more-body"><ul><li>Türkçe adlı eski Windows ZIP'leri dahil ZIP dosyalarını açın, çıkarın ve oluşturun.</li><li>Bir .vcf dosyasındaki kişileri görün, bir ya da birkaçını rehberinize ekleyin.</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="tested">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Nasıl test ediliyor</p><h2>Size ulaşmadan önce gerçek telefonlarda denendi</h2></div>
+    <div class="stats">
+      <div><strong>79</strong><span>adımlık yazılı test listesi</span></div>
+      <div><strong>35</strong><span>sorun kayda geçti, 33 tanesi çözüldü ya da netleşti</span></div>
+      <div><strong>9–17</strong><span>arası Android sürümü kontrol edildi</span></div>
+      <div><strong>3</strong><span>tur güvenlik incelemesi</span></div>
+    </div>
+    <div class="cards mt">
+      <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-10V3"/></svg></span><h3>Her özellik, adım adım</h3><p>Kurulum, açılış süresi, dosya işlemleri, temizlik, bilgisayar ve NAS aktarımı, diller ve izinler; her biri beklenen sonucuyla.</p></article>
+      <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Bilerek denenen saldırılar</h3><p>Yanlış PIN'ler, başka bilgisayardan gelen istekler, özel hazırlanmış ZIP dosyaları ve yanıltıcı dosya adlarının hepsi reddedilir.</p></article>
+      <article class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Gerçek hayat koşulları</h3><p>Aktarım ortasında kilitlenen ekranlar, açık ağlar, pil tasarrufu modları ve çok büyük dosyalar.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tips">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Kullanım ipuçları</p><h2>Wayfile'dan daha fazlasını alın</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Büyük fark yaratan küçük şeyler.</p></div>
+    <div class="more-grid">
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Bir kutucuğun ne yaptığından emin değil misiniz?</b><small>Ana ekrandaki her kutucuğun bir ⓘ düğmesi var.</small></span></summary><div class="more-body"><ul><li>Kutucuğun ne işe yaradığını ve nasıl kullanılacağını okumak için ⓘ'ye dokunun; açmak için bir kısayol da var.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7M9.5 15v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg></span><span><b>Bilgisayarınıza dosya gönderin</b><small>Aynı Wi-Fi, bir tarayıcı ve bir PIN.</small></span></summary><div class="more-body"><ul><li>Wayfile'da PC aktarımını açın.</li><li>Gösterdiği adresi bilgisayarın tarayıcısına yazın.</li><li>PIN'i girin ve telefonda onaylayın.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><span><b>Ortak bir bilgisayarda mısınız?</b><small>Giriş yaparken "Bu ortak bir bilgisayar" kutusunu işaretleyin.</small></span></summary><div class="more-body"><ul><li>Oturum 2 dakika işlem yapılmayınca ve sekme kapanınca biter.</li><li>Ayrılmadan önce indirdiklerinizi silin.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Fikrinizi mi değiştirdiniz?</b><small>Geri al hemen orada.</small></span></summary><div class="more-body"><ul><li>Kopyalama, taşıma, yeniden adlandırma ya da silmeden sonra adres çubuğundaki Geri al'a dokunun.</li><li>Silinen öğeler önce geri dönüşüm kutusuna gider, böylece geri yükleyebilirsiniz.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Aktarımlar arka planda mı duruyor?</b><small>Bazı telefonlar pil tasarrufu için uygulamaları duraklatır.</small></span></summary><div class="more-body"><ul><li>Ayarlar'da Xiaomi, Samsung, Huawei, OPPO, vivo ve diğerleri için adım adım bir pil rehberi var.</li></ul></div></details>
+      <details class="more-card"><summary><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span><span><b>NAS yalnızca evde</b><small>Ağ konumlarını Wi-Fi ile sınırlayın.</small></span></summary><div class="more-body"><ul><li>Her ağ konumu yalnızca Wi-Fi üzerinden bağlanacak şekilde ayarlanabilir; böylece asla mobil veri kullanmaz.</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="block soft">
+  <div class="wrap split">
+    <div class="collage">
+      <div class="pc"><img src="/assets/wayfile-pc.jpg" alt="Bilgisayar tarayıcısında Wayfile&#x27;ın aktarım sayfası" width="960" height="600"></div>
+      <div class="ph"><img src="/assets/wayfile-home.jpg" alt="Telefonda Wayfile ana ekranı" width="540" height="1200"></div>
+    </div>
+    <div>
+      <p class="kicker">Tasarımı gereği gizli</p>
+      <h2>Dosyalarınız telefonunuzda kalır</h2>
+      <ul class="ticks">
+        <li>Hesap ya da kayıt yok.</li>
+        <li>Aktarımlar yerel ağınızdaki kendi bilgisayarınıza ya da NAS'ınıza doğrudan gider.</li>
+        <li>Her bilgisayar bağlantısı, yalnızca bir kez çalışan bir PIN ile telefonda onaylanır.</li>
+        <li>Wayfile rehberinizi asla okumaz; yalnızca siz istediğinizde bir kişi kartını telefonunuzun Kişiler uygulamasına iletir.</li>
+      </ul>
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-blue" href="/wayfile/privacy/tr/">Gizlilik politikası <svg class="arrow"><use href="#arr"/></svg></a>
+        <a class="btn btn-line" href="/tr/security/">Güvenlik</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Ayrıntılar</p><h2>Bilmekte fayda var</h2></div>
+    <div class="facts-row">
+      <div><strong>Android 8.0 ve üzeri</strong><span>Telefonlar ve tabletler.</span></div>
+      <div><strong>14 dil</strong><span>Sağdan sola Arapça dahil.</span></div>
+      <div><strong>Küçük reklamlarla ücretsiz</strong><span>Tek seferlik Pro satın alımı reklamları kaldırır.</span></div>
+    </div>
+    <div class="doc-links" style="justify-content:center">
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="legal">
+  <div class="wrap">
+    <div class="head-center"><p class="kicker">Gizlilik ve koşullar</p><h2>Kurallar, sade bir dille</h2><p style="max-width:40em;margin:0 auto;color:var(--muted)">Wayfile'ın gizlilik politikası ve kullanım koşulları, Türkçe ve İngilizce.</p></div>
+    <div class="cards">
+      <a class="card link-card" href="/wayfile/privacy/tr/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Gizlilik politikası</h3><p>Wayfile verilerle ne yapar: dosyalar telefonunuzda kalır, reklamlar neler toplar, izinler ve nedenleri.</p><span class="more-link">Oku <svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="card link-card" href="/wayfile/terms/tr/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M11 11h2M11 14h2M11 17h2"/></svg></span><h3>Kullanım koşulları</h3><p>Wayfile'ı kullanma sözleşmesi: sorumluluklarınız, Pro, yükümlülükler ve bize nasıl ulaşacağınız.</p><span class="more-link">Oku <svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="card link-card" href="/tr/wayfile/licenses/"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Açık kaynak lisansları</h3><p>Wayfile'ın üzerine kurulduğu kütüphaneler ve lisansları.</p><span class="more-link">Oku <svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+    <div class="doc-links" style="justify-content:center">
+      <a class="btn btn-line" href="/wayfile/privacy/tr/">Gizlilik politikası (Türkçe)</a> <a class="btn btn-line" href="/wayfile/terms/tr/">Kullanım koşulları (Türkçe)</a> <a class="btn btn-line" href="/tr/wayfile/help/">Wayfile yardım</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="/tr/"><img src="/assets/studio-logo.svg" alt="" width="34" height="34">AC App Labs</a>
+      <p>Telefonlar ve bilgisayarlar için sade, gizliliğe saygılı uygulamalar yapan bağımsız bir yazılım stüdyosu.</p>
+    </div>
+    <div><h4>Uygulamalar</h4><ul><li><a href="/tr/wayfile/" aria-current="page">Wayfile</a></li><li><a href="/tr/rackside/">Rackside</a></li><li><a href="/tr/apps/#game">PC oyunu</a></li><li><a href="/tr/apps/#android">Yeni Android uygulaması</a></li><li><a href="/tr/apps/">Tüm uygulamalar</a></li></ul></div>
+    <div><h4>Stüdyo</h4><ul><li><a href="/tr/about/">Stüdyo hakkında</a></li><li><a href="/tr/process/">Nasıl çalışıyoruz</a></li><li><a href="/tr/security/">Güvenlik</a></li><li><a href="/tr/support/">Destek</a></li><li><a href="/tr/contact/">İletişim</a></li></ul></div>
+    <div><h4>Yasal</h4><ul><li><a href="/wayfile/privacy/tr/">Gizlilik politikası</a></li><li><a href="/wayfile/terms/tr/">Kullanım koşulları</a></li><li><a href="/tr/wayfile/licenses/">Lisanslar</a></li></ul></div>
+  </div>
+  <div class="wrap fbottom">© <span id="y">2026</span> AC App Labs. Tüm hakları saklıdır.</div>
+</footer>
+
+<script src="/assets/site.js?v=21"></script>
+</body>
+</html>
