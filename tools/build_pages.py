@@ -92,6 +92,8 @@ HEAD = """<!doctype html>
 </footer>
 
 <script src="/assets/site.js?v={v}"></script>
+<!-- Visit counts: GoatCounter, no cookies and no personal data (see the Security page). -->
+<script data-goatcounter="https://acapplabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
@@ -588,6 +590,7 @@ page("/security/", "Security – AC App Labs",
     <div>
       <p class="big">If you think you have found a security problem in one of our apps, please tell us privately first.</p>
       <p>Write to <a class="more-link" href="mailto:info@acapplabs.com?subject=Security%20report">info@acapplabs.com</a> with "Security report" in the subject, what you found and how to reproduce it. Please give us time to fix it before sharing it publicly. The full details of what Wayfile does with data are in the <a class="more-link" href="/wayfile/privacy/">privacy policy</a>.</p>
+      <p>This website counts visits with <a class="more-link" href="https://www.goatcounter.com">GoatCounter</a>: no cookies, no personal data, nothing that follows you to other sites. We only see totals, such as how many people opened a page and which country or website they came from.</p>
     </div>
   </div>
 </section>

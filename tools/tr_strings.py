@@ -48,6 +48,8 @@ TR = {
         "AC App Labs; Android uygulamaları, Windows araçları ve PC oyunları yapan bağımsız bir yazılım stüdyosu. Önce gizlilik, sıkı testler, özenli işçilik.",
     "What we are working on": "Üzerinde çalıştıklarımız",
     "Happy holidays from the studio": "Stüdyodan mutlu yıllar",
+    "This website counts visits with <a>GoatCounter</a>: no cookies, no personal data, nothing that follows you to other sites. We only see totals, such as how many people opened a page and which country or website they came from.":
+        "Bu site ziyaretleri <a>GoatCounter</a> ile sayar: çerez yok, kişisel veri yok, sizi başka sitelerde izleyen hiçbir şey yok. Biz yalnızca toplamları görürüz; örneğin bir sayfayı kaç kişinin açtığını ve hangi ülkeden ya da siteden geldiğini.",
     "Wayfile, soon on Google Play": "Wayfile, yakında Google Play'de",
     "Rackside, in field testing": "Rackside, saha testinde",
     "A PC game and a new Android app, in design": "Bir PC oyunu ve yeni bir Android uygulaması, tasarımda",
