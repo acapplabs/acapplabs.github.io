@@ -32,12 +32,123 @@ document.querySelectorAll('canvas.net').forEach(cv => {
     'import', 'while', 'try', 'catch', 'test()', 'ping', 'SNMP', '200 OK', '.apk', 'gradle', 'kotlin', 'python', 'translate', 'deploy', '0xFF',
     'v1.0', 'fix:', 'merge', 'let i = 0', 'i++', 'render()', 'debug', 'release', 'onCreate()', 'git tag', 'utf-8', '127.0.0.1'];
   const TRAIL = 120, rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+  // Winter: some of the words left on the trails turn seasonal, and the home hero grows a tree (below).
+  const winter = document.documentElement.classList.contains('winter'), today = new Date();
+  const WINTER = ['gifts.ship()', 'unwrap()', 'warm = true', 'joy++', `new Year(${today.getFullYear() + (today.getMonth() === 11 ? 1 : 0)})`, 'cocoa.brew()',
+    'git checkout home', 'merge(family)', 'home = 127.0.0.1', 'while (cold) hug()', 'lights.on()', 'wish.send()'];
+  const tree = winter && host.classList.contains('home') ? { pk: [], wait: 0, flash: 0 } : null;
+  const want = () => tree ? Math.max(4, Math.round(w / 170)) : Math.max(7, Math.round(w / 90));
   let w = 0, h = 0, cols = 0, rows = 0, packets = [], words = [], mx = -999, my = -999, last = 0, time = 0, visible = true;
   function size() {
     const dpr = Math.min(2, devicePixelRatio || 1);
     w = cv.clientWidth; h = cv.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(w / G) + 1; rows = Math.ceil(h / G) + 1;
+    if (tree) layoutTree();
+  }
+  // ---- Winter tree: a tree topology, the network kind. The studio's star is the root; light packets run down the
+  // links and light each node they pass like an ornament; a small rack is the trunk, with presents beside it.
+  function layoutTree() {
+    // It stands in the free corner under the headline, beside the paragraph and buttons, so it never sits on the words.
+    // Where there is no such corner (phones, narrow windows) the hero grows a little and the tree stands under the buttons.
+    // The headline's second line is short, so the star may rise beside it: measured by the words themselves.
+    const hb = cv.getBoundingClientRect(), box = sel => host.querySelector(sel)?.getBoundingClientRect();
+    const words = el => { if (!el) return null; const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+    // Heights from the line boxes, not the words: the words slide up into them while the page opens.
+    const rows = [...host.querySelectorAll('h1 .ln')], lines = rows.map(l => words(l.firstElementChild)), lead = box('.lead'), acts = box('.actions > :last-child');
+    const top = rows[0] ? rows[0].getBoundingClientRect().bottom - hb.top + 40 : h * .35;
+    const left = Math.max(lead ? lead.right : 0, acts ? acts.right : 0, lines[1] ? lines[1].right : 0) - hb.left + 48;
+    const below = w - left - 28 < 230 || h - 64 - top < 230;
+    if (host.classList.contains('tree-below') !== below) { host.classList.toggle('tree-below', below); size(); return; }
+    const x1 = below ? 24 : left, y1 = below ? (acts ? acts.bottom - hb.top + 34 : h - 330) : top;
+    const room = w - x1 - (below ? 24 : 28), tall = h - (below ? 26 : 64) - y1;
+    const R = Math.max(5, Math.min(8, Math.round(tall / 58)));
+    let dy = tall / (R + 1.9);
+    const dx = Math.min(dy * .8, room / (R + 1.6));
+    dy = Math.min(dy, dx * 1.5);
+    const x0 = x1 + room / 2, sy = y1 + (tall - dy * (R + 1.9)) / 2 + dy * .75;
+    const star = { x: x0, y: sy, kids: [] }, nodes = [], links = [];
+    let prev = [star];
+    for (let r = 0; r < R; r++) {
+      const row = [];
+      for (let k = 0; k <= r + 1; k++) row.push({ x: x0 + (k - (r + 1) / 2) * dx, y: sy + dy * (r + 1), kids: [], glow: 0, c: pick(COLORS), ph: rnd(0, 6.283) });
+      // The star feeds the whole first row; below, each node feeds the two under it.
+      prev.forEach((p, k) => (p === star ? row : [row[k], row[k + 1]]).forEach(q => { p.kids.push(q); links.push([p, q]); }));
+      nodes.push(...row); prev = row;
+    }
+    const by = sy + dy * R, rw = dx * 1.15, rh = dy * .95;
+    const rack = { x: x0 - rw / 2, y: by + dy * .3, w: rw, h: rh };
+    const g = dy * .55, gy = rack.y + rh;
+    const gifts = [[-rw / 2 - g * 1.15, g, '#ff3d7f'], [-rw / 2 - g * 1.9, g * .7, '#4f5bea'], [rw / 2 + g * .15, g * .85, '#34d399'], [rw / 2 + g * 1.12, g * .62, '#9b45e0']]
+      .map(([ox, s, c]) => ({ x: x0 + ox, y: gy - s, s, c }));
+    Object.assign(tree, { star, nodes, links, rack, gifts, starR: dy * .62, alpha: 1, pk: [] });
+  }
+  function stepTree(dt) {
+    tree.nodes.forEach(n => n.glow = Math.max(0, n.glow - dt * .8));
+    tree.flash = Math.max(0, tree.flash - dt * 1.6);
+    if ((tree.wait -= dt) < 0 && tree.pk.length < 14) {
+      const a = tree.star;
+      tree.pk.push({ a, b: pick(a.kids), t: 0, c: pick(COLORS) });
+      tree.wait = rnd(.22, .55);
+    }
+    tree.pk.forEach(p => {
+      p.t += dt * 1.7;
+      if (p.t < 1) return;
+      p.b.glow = 1; p.b.c = p.c;
+      if (p.b.kids.length) { p.a = p.b; p.b = pick(p.b.kids); p.t -= 1; } else { p.done = true; tree.flash = 1; }
+    });
+    tree.pk = tree.pk.filter(p => !p.done);
+  }
+  function drawTree() {
+    const T = tree, A = T.alpha, s = T.star, R = T.starR, pulse = .5 + .5 * Math.sin(time * 1.7);
+    cx.lineCap = 'round';
+    cx.globalAlpha = .2 * A; cx.strokeStyle = '#c3c9ec'; cx.lineWidth = 1;
+    cx.beginPath(); T.links.forEach(([a, b]) => { cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); }); cx.stroke();
+    T.pk.forEach(p => {
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t, t0 = Math.max(0, p.t - .5);
+      cx.globalAlpha = .75 * A; cx.strokeStyle = p.c; cx.lineWidth = 1.6;
+      cx.beginPath(); cx.moveTo(p.a.x + (p.b.x - p.a.x) * t0, p.a.y + (p.b.y - p.a.y) * t0); cx.lineTo(x, y); cx.stroke();
+      cx.globalAlpha = A; cx.shadowColor = p.c; cx.shadowBlur = 12; cx.fillStyle = '#fff';
+      cx.beginPath(); cx.arc(x, y, 2.1, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+    });
+    // Ornaments: each node glows softly in its own colour; a passing packet, or the pointer nearby, lights it up.
+    T.nodes.forEach(n => {
+      const near = Math.max(0, 1 - Math.hypot(n.x - mx, n.y - my) / 110);
+      const L = Math.min(1, Math.max(n.glow, (.5 + .5 * Math.sin(time * 1.3 + n.ph)) * .4) + near * .7);
+      cx.globalAlpha = (.45 + L * .55) * A; cx.fillStyle = n.c;
+      if (L > .25) { cx.shadowColor = n.c; cx.shadowBlur = 5 + L * 13; }
+      cx.beginPath(); cx.arc(n.x, n.y, 1.9 + L * 2.2, 0, 6.283); cx.fill(); cx.shadowBlur = 0;
+    });
+    // The trunk: a two-unit rack whose lights blink, and flash when a packet comes home.
+    const r = T.rack;
+    cx.globalAlpha = A; cx.fillStyle = '#111943'; cx.strokeStyle = '#34408a'; cx.lineWidth = 1.2;
+    cx.beginPath(); cx.rect(r.x, r.y, r.w, r.h); cx.fill(); cx.stroke();
+    cx.beginPath(); cx.moveTo(r.x + 3, r.y + r.h / 2); cx.lineTo(r.x + r.w - 3, r.y + r.h / 2); cx.stroke();
+    for (let u = 0; u < 2; u++) for (let i = 0; i < 3; i++) {
+      const on = T.flash > .4 || Math.sin(time * (5 + i) + u * 2.3 + i * 1.7) > .3;
+      cx.fillStyle = on ? (i === 2 ? '#ffc21f' : '#34d399') : '#252f68';
+      cx.fillRect(r.x + r.w * .18 + i * r.w * .16, r.y + r.h * (u ? .7 : .2), Math.max(2, r.w * .09), Math.max(2, r.h * .1));
+    }
+    // Presents: outlined boxes with a ribbon and a bow, in the studio's colours.
+    T.gifts.forEach(g => {
+      cx.globalAlpha = A; cx.fillStyle = '#0d1438'; cx.strokeStyle = g.c; cx.lineWidth = 1.4;
+      cx.beginPath(); cx.rect(g.x, g.y, g.s, g.s); cx.fill(); cx.stroke();
+      cx.globalAlpha = .7 * A; cx.strokeStyle = '#ffd65c'; cx.lineWidth = 1.2;
+      cx.beginPath(); cx.moveTo(g.x + g.s / 2, g.y); cx.lineTo(g.x + g.s / 2, g.y + g.s); cx.moveTo(g.x, g.y + g.s * .45); cx.lineTo(g.x + g.s, g.y + g.s * .45); cx.stroke();
+      cx.beginPath(); cx.ellipse(g.x + g.s / 2 - 3.2, g.y - 2.4, 3.4, 2.2, -.5, 0, 6.283); cx.ellipse(g.x + g.s / 2 + 3.2, g.y - 2.4, 3.4, 2.2, .5, 0, 6.283); cx.stroke();
+    });
+    // The root: the four-pointed star of the studio's logo, breathing slowly, brighter when a packet lands.
+    const halo = cx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * 3.2);
+    halo.addColorStop(0, 'rgba(255,199,31,.32)'); halo.addColorStop(1, 'rgba(255,199,31,0)');
+    cx.globalAlpha = (.6 + pulse * .4) * A; cx.fillStyle = halo;
+    cx.beginPath(); cx.arc(s.x, s.y, R * 3.2, 0, 6.283); cx.fill();
+    const fill = cx.createLinearGradient(s.x - R, s.y - R, s.x + R, s.y + R);
+    fill.addColorStop(0, '#fff085'); fill.addColorStop(.45, '#ffc71f'); fill.addColorStop(1, '#e68a00');
+    cx.globalAlpha = A; cx.fillStyle = fill; cx.shadowColor = '#ffc21f'; cx.shadowBlur = 14 + pulse * 12 + T.flash * 10;
+    const k = R * (1 + pulse * .06), q = k * .34;
+    cx.beginPath();
+    [[0, -k], [q * .71, -q * .71], [k, 0], [q * .71, q * .71], [0, k], [-q * .71, q * .71], [-k, 0], [-q * .71, -q * .71]].forEach(([px, py]) => cx.lineTo(s.x + px, s.y + py));
+    cx.closePath(); cx.fill(); cx.shadowBlur = 0; cx.globalAlpha = 1;
   }
   // A packet starts anywhere (or just outside an edge) and steers on its own: its turn rate drifts, so the path curves and loops freely.
   function spawn(anywhere) {
@@ -51,6 +162,7 @@ document.querySelectorAll('canvas.net').forEach(cv => {
     const side = Math.random() < .5 ? -1 : 1, off = rnd(10, 22);
     words.push({ s: pick(CODE), x: p.x + Math.cos(p.hd + 1.571 * side) * off, y: p.y + Math.sin(p.hd + 1.571 * side) * off,
       t: time, life: rnd(3, 4.6), c: Math.random() < .55 ? p.c : '#c3c9ec', fs: Math.round(11 + p.z * 5), al: .35 + p.z * .4 });
+    if (winter && Math.random() < .5) words[words.length - 1].s = pick(WINTER);
   }
   function step(dt) {
     time += dt;
@@ -68,8 +180,9 @@ document.querySelectorAll('canvas.net').forEach(cv => {
       if (p.trail.length > TRAIL || (p.gone && p.trail.length)) p.trail.shift();
     });
     packets = packets.filter(p => !(p.gone && !p.trail.length));
-    while (packets.filter(p => !p.gone).length < Math.max(7, Math.round(w / 90))) spawn(false);
+    while (packets.filter(p => !p.gone).length < want()) spawn(false);
     words = words.filter(o => time - o.t < o.life);
+    if (tree) stepTree(dt);
   }
   function draw() {
     cx.clearRect(0, 0, w, h);
@@ -101,6 +214,7 @@ document.querySelectorAll('canvas.net').forEach(cv => {
       }
     });
     cx.globalAlpha = 1;
+    if (tree) drawTree();
   }
   function frame(ts) {
     const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
@@ -108,7 +222,9 @@ document.querySelectorAll('canvas.net').forEach(cv => {
     requestAnimationFrame(frame);
   }
   size();
-  for (let i = 0; i < Math.max(7, Math.round(w / 90)); i++) spawn(true);
+  for (let i = 0; i < want(); i++) spawn(true);
+  // The headline's size changes once the web font arrives: place the tree again then.
+  if (tree && document.fonts) document.fonts.ready.then(() => { layoutTree(); if (still) draw(); });
   // Reduced motion: run the scene briefly off screen and show one still frame.
   if (still) { for (let i = 0; i < 90; i++) step(.033); draw(); }
   addEventListener('resize', () => { size(); if (still) draw(); });
@@ -258,6 +374,8 @@ if (peeks.length) {
     ['pointerleave', 'blur'].forEach(ev => btn.addEventListener(ev, () => pk.classList.remove(mood)));
   });
   const moods = { duck: 1700, 'twitch-l': 800, 'twitch-r': 800, flick: 1100, slow: 1300 };
+  // In the winter look their breath shows in the cold now and then.
+  if (document.documentElement.classList.contains('winter')) moods.puff = 1900;
   const names = Object.keys(moods);
   function idle() {
     if (seen) {

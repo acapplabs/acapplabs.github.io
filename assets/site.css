@@ -528,6 +528,47 @@ footer { background: var(--deep); color: var(--muted); font-size: 15px; border-t
   .fgrid a { display: inline-block; padding: 12px 0; }
 }
 
+/* ---------- Winter (1 December to 10 January, set by the page's first script) ----------
+   No snow: northern lights drift over the night-navy heroes, the home hero's network grows into a tree
+   topology under the studio's star (site.js), and the cats put on knitted hats. */
+.winter-only, .now li.holiday { display: none; }
+.winter .winter-only { display: inline; }
+.winter .now li.holiday { display: inline-flex; color: var(--soft-text); }
+.now li.holiday::before { background: var(--pink); box-shadow: 0 0 8px var(--pink); animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .35; } }
+.winter .hero::before, .winter .page-hero::before {
+  content: ""; position: absolute; left: -10%; right: -10%; top: -35%; height: 95%; pointer-events: none;
+  background:
+    radial-gradient(36% 40% at 72% 40%, rgba(52,211,153,.22), transparent 70%),
+    radial-gradient(28% 34% at 52% 30%, rgba(155,69,224,.18), transparent 70%),
+    radial-gradient(24% 32% at 90% 48%, rgba(79,91,234,.2), transparent 70%);
+  filter: blur(26px); transform-origin: 70% 30%; animation: northern 17s ease-in-out infinite alternate;
+}
+@keyframes northern { 50% { transform: translateX(-4%) skewX(-9deg) scaleY(1.1); opacity: .75; } 100% { transform: translateX(3%) skewX(6deg); opacity: 1; } }
+/* No free corner beside the words (phones, narrow windows): room for the tree under the buttons. */
+.winter .hero.home.tree-below { padding-bottom: 330px; }
+/* The hero's shading fades out later, so the tree's foot and presents stay lit. */
+.winter .hero.home::after { background: radial-gradient(65% 70% at 25% 50%, rgba(10,15,44,.94), rgba(10,15,44,.4) 70%, rgba(10,15,44,.15)), linear-gradient(transparent 90%, var(--navy)); }
+.winter .hero.home.tree-below::after { background: radial-gradient(75% 42% at 30% 30%, rgba(10,15,44,.94), rgba(10,15,44,.4) 70%, rgba(10,15,44,.08)), linear-gradient(transparent 93%, var(--navy)); }
+/* A taller window over each button in winter, so the hat's pompom has room above the head. */
+.winter .peek { height: 94px; }
+.winter .peek.duck .kitty { animation-name: duck-deep; }
+@keyframes duck-deep { 0% { transform: none; } 28%, 58% { transform: translateY(118%); } 80% { transform: translateY(-5%); } 100% { transform: none; } }
+.peek-a .hat-dome { fill: var(--amber); }
+.peek-a .hat-cuff { fill: #d99a00; }
+.peek-b .hat-dome { fill: var(--pink); }
+.peek-b .hat-cuff { fill: #c9245f; }
+.peek .hat-stripe { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2.2; stroke-linecap: round; }
+.peek .hat-rib { fill: none; stroke: rgba(5,7,26,.28); stroke-width: 1.2; stroke-linecap: round; }
+.peek .hat-pom { fill: var(--text); }
+.peek .scarf-band, .peek .scarf-tail { fill: #10a37f; }
+.peek .scarf-stripe { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linecap: round; }
+.peek .breath circle { fill: var(--text); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.peek.puff .breath circle { animation: puff 1.7s ease-out both; }
+.peek.puff .breath circle:nth-child(2) { animation-delay: .14s; }
+.peek.puff .breath circle:nth-child(3) { animation-delay: .28s; }
+@keyframes puff { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: .5; } 100% { opacity: 0; transform: translate(9px, -8px) scale(1.5); } }
+
 /* Reduced motion: everything still, already in its final place */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

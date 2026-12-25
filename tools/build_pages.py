@@ -10,7 +10,7 @@ from tr_strings import TR
 
 ROOT = pathlib.Path(sys.argv[1])
 TASARIM = pathlib.Path(sys.argv[2])
-V = "21"  # bump when site.css or site.js change, so browsers drop cached copies
+V = "22"  # bump when site.css or site.js change, so browsers drop cached copies
 
 # Issue counts come straight from the app's test list, so the site never shows a stale number.
 _issue_rows = [l for l in (TASARIM / "TEST_LISTESI.md").read_text(encoding="utf-8").split("## Bulunan hatalar", 1)[1].splitlines()
@@ -40,7 +40,14 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {alternates}
-<script>document.documentElement.classList.add("js")</script>
+<script>
+// Winter look from 1 December to 10 January, by the visitor's own date; ?winter=1 or ?winter=0 forces it for a preview.
+(function () {{
+  var c = document.documentElement.classList, d = new Date(), q = /[?&]winter=([01])/.exec(location.search);
+  c.add("js");
+  if (q ? q[1] === "1" : d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 10)) c.add("winter");
+}})();
+</script>
 </head>
 <body>
 
@@ -279,7 +286,19 @@ def peek_cat(kind):
     """kind "a" sits on Contact us (tail right, a paw that waves), "b" on Support (tail left, a puzzled tilt)."""
     tail = "M110 96c18 0 22-20 16-34-3-7 5-12 9-6" if kind == "a" else "M30 96c-18 0-22-20-16-34 3-7-5-12-9-6"
     q = '<text class="q" x="112" y="24">?</text>' if kind == "b" else ""
-    return f"""<span class="peek peek-{kind}" aria-hidden="true"><svg viewBox="0 0 140 100">
+    # Winter only (hidden the rest of the year): a knitted hat perched between the ears, tilted its own way.
+    hat = f"""<g class="hat winter-only" transform="rotate({-10 if kind == "a" else 9} 70 26) translate(70 26) scale(1.3) translate(-70 -26)">
+              <path class="hat-dome" d="M56 25Q56 9 70 8.5Q84 9 84 25z"/><path class="hat-stripe" d="M58 19.5h24M59.5 14.5h21"/>
+              <rect class="hat-cuff" x="53" y="22" width="34" height="8" rx="4"/>
+              <path class="hat-rib" d="M58 24v4M62 24v4M66 24v4M70 24v4M74 24v4M78 24v4M82 24v4"/>
+              <circle class="hat-pom" cx="70" cy="7.6" r="5.2"/>
+            </g>"""
+    # Wrapped high around the neck, over the chin: below the mouth, above the button's edge.
+    scarf = """<g class="scarf winter-only"><path class="scarf-tail" d="M83 88l5 15 10-2-4-15z"/>
+            <path class="scarf-band" d="M38 79Q70 92 102 79Q107 86 103 92Q70 105 37 92Q33 86 38 79z"/>
+            <path class="scarf-stripe" d="M49 84.5v10M59 87v10M81 87v10M91 84.5v10M85 96l10-2"/></g>""" if kind == "b" else ""
+    breath = '<g class="breath winter-only"><circle cx="84" cy="76" r="2.6"/><circle cx="92" cy="71" r="3.4"/><circle cx="101" cy="65" r="4.4"/></g>'
+    return f"""<span class="peek peek-{kind}" aria-hidden="true"><svg viewBox="0 0 140 100" preserveAspectRatio="xMidYMax meet">
         <g class="kitty">
           <g class="tail"><path class="tail-rim" d="{tail}"/><path class="tail-fur" d="{tail}"/></g>
           <path class="fur" d="M28 102c0-24 18-36 42-36s42 12 42 36z"/>
@@ -296,7 +315,10 @@ def peek_cat(kind):
             <path class="nose" d="M67.4 70h5.2l-2.6 3.2z"/>
             <path class="mouth" d="M70 73.2q-2.6 3.2-5.4 1.6M70 73.2q2.6 3.2 5.4 1.6"/>
             <path class="whisk" d="M36 66l-17-3M36 71l-17 1M104 66l17-3M104 71l17 1"/>
+            {breath}
+            {hat}
           </g>
+          {scarf}
           <ellipse class="fur paw-l" cx="52" cy="100" rx="12" ry="7"/>
           <g class="paw"><ellipse class="fur" cx="88" cy="100" rx="12" ry="7"/></g>
         </g>{q}
@@ -305,7 +327,7 @@ def peek_cat(kind):
 # ---------- Home ----------
 page("/", "AC App Labs – Independent software studio",
      "AC App Labs is an independent software studio making Android apps, Windows tools and PC games. Privacy first, tested hard, built with care.",
-     f"""    <ul class="now" aria-label="What we are working on"><li>Wayfile, soon on Google Play</li><li>Rackside, in field testing</li><li class="design">A PC game and a new Android app, in design</li></ul>
+     f"""    <ul class="now" aria-label="What we are working on"><li class="holiday">Happy holidays from the studio</li><li>Wayfile, soon on Google Play</li><li>Rackside, in field testing</li><li class="design">A PC game and a new Android app, in design</li></ul>
     <h1><span class="ln"><span>Made with care,</span></span><span class="ln"><span>kept simple.</span></span></h1>
     <p class="lead">AC App Labs is a small, independent software studio. We make Android apps, Windows tools and PC games, and we design, build, translate and test every one of them ourselves.</p>
     <div class="actions">

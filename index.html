@@ -12,11 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=21">
+<link rel="stylesheet" href="/assets/site.css?v=22">
 <link rel="alternate" hreflang="en" href="https://acapplabs.com/">
 <link rel="alternate" hreflang="tr" href="https://acapplabs.com/tr/">
 <link rel="alternate" hreflang="x-default" href="https://acapplabs.com/">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+// Winter look from 1 December to 10 January, by the visitor's own date; ?winter=1 or ?winter=0 forces it for a preview.
+(function () {
+  var c = document.documentElement.classList, d = new Date(), q = /[?&]winter=([01])/.exec(location.search);
+  c.add("js");
+  if (q ? q[1] === "1" : d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 10)) c.add("winter");
+})();
+</script>
 </head>
 <body>
 
@@ -55,7 +62,7 @@
 <section class="hero home">
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <ul class="now" aria-label="What we are working on"><li>Wayfile, soon on Google Play</li><li>Rackside, in field testing</li><li class="design">A PC game and a new Android app, in design</li></ul>
+    <ul class="now" aria-label="What we are working on"><li class="holiday">Happy holidays from the studio</li><li>Wayfile, soon on Google Play</li><li>Rackside, in field testing</li><li class="design">A PC game and a new Android app, in design</li></ul>
     <h1><span class="ln"><span>Made with care,</span></span><span class="ln"><span>kept simple.</span></span></h1>
     <p class="lead">AC App Labs is a small, independent software studio. We make Android apps, Windows tools and PC games, and we design, build, translate and test every one of them ourselves.</p>
     <div class="actions">
@@ -111,7 +118,7 @@
     <h2>Let's talk</h2>
     <p>Questions, ideas, feedback or business. We read every message.</p>
     <div class="actions cat-actions">
-      <a class="btn btn-blue has-cat" href="/contact/"><span class="peek peek-a" aria-hidden="true"><svg viewBox="0 0 140 100">
+      <a class="btn btn-blue has-cat" href="/contact/"><span class="peek peek-a" aria-hidden="true"><svg viewBox="0 0 140 100" preserveAspectRatio="xMidYMax meet">
         <g class="kitty">
           <g class="tail"><path class="tail-rim" d="M110 96c18 0 22-20 16-34-3-7 5-12 9-6"/><path class="tail-fur" d="M110 96c18 0 22-20 16-34-3-7 5-12 9-6"/></g>
           <path class="fur" d="M28 102c0-24 18-36 42-36s42 12 42 36z"/>
@@ -128,12 +135,20 @@
             <path class="nose" d="M67.4 70h5.2l-2.6 3.2z"/>
             <path class="mouth" d="M70 73.2q-2.6 3.2-5.4 1.6M70 73.2q2.6 3.2 5.4 1.6"/>
             <path class="whisk" d="M36 66l-17-3M36 71l-17 1M104 66l17-3M104 71l17 1"/>
+            <g class="breath winter-only"><circle cx="84" cy="76" r="2.6"/><circle cx="92" cy="71" r="3.4"/><circle cx="101" cy="65" r="4.4"/></g>
+            <g class="hat winter-only" transform="rotate(-10 70 26) translate(70 26) scale(1.3) translate(-70 -26)">
+              <path class="hat-dome" d="M56 25Q56 9 70 8.5Q84 9 84 25z"/><path class="hat-stripe" d="M58 19.5h24M59.5 14.5h21"/>
+              <rect class="hat-cuff" x="53" y="22" width="34" height="8" rx="4"/>
+              <path class="hat-rib" d="M58 24v4M62 24v4M66 24v4M70 24v4M74 24v4M78 24v4M82 24v4"/>
+              <circle class="hat-pom" cx="70" cy="7.6" r="5.2"/>
+            </g>
           </g>
+          
           <ellipse class="fur paw-l" cx="52" cy="100" rx="12" ry="7"/>
           <g class="paw"><ellipse class="fur" cx="88" cy="100" rx="12" ry="7"/></g>
         </g>
       </svg></span>Contact us <svg class="arrow"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost has-cat" href="/support/"><span class="peek peek-b" aria-hidden="true"><svg viewBox="0 0 140 100">
+      <a class="btn btn-ghost has-cat" href="/support/"><span class="peek peek-b" aria-hidden="true"><svg viewBox="0 0 140 100" preserveAspectRatio="xMidYMax meet">
         <g class="kitty">
           <g class="tail"><path class="tail-rim" d="M30 96c-18 0-22-20-16-34 3-7-5-12-9-6"/><path class="tail-fur" d="M30 96c-18 0-22-20-16-34 3-7-5-12-9-6"/></g>
           <path class="fur" d="M28 102c0-24 18-36 42-36s42 12 42 36z"/>
@@ -150,7 +165,17 @@
             <path class="nose" d="M67.4 70h5.2l-2.6 3.2z"/>
             <path class="mouth" d="M70 73.2q-2.6 3.2-5.4 1.6M70 73.2q2.6 3.2 5.4 1.6"/>
             <path class="whisk" d="M36 66l-17-3M36 71l-17 1M104 66l17-3M104 71l17 1"/>
+            <g class="breath winter-only"><circle cx="84" cy="76" r="2.6"/><circle cx="92" cy="71" r="3.4"/><circle cx="101" cy="65" r="4.4"/></g>
+            <g class="hat winter-only" transform="rotate(9 70 26) translate(70 26) scale(1.3) translate(-70 -26)">
+              <path class="hat-dome" d="M56 25Q56 9 70 8.5Q84 9 84 25z"/><path class="hat-stripe" d="M58 19.5h24M59.5 14.5h21"/>
+              <rect class="hat-cuff" x="53" y="22" width="34" height="8" rx="4"/>
+              <path class="hat-rib" d="M58 24v4M62 24v4M66 24v4M70 24v4M74 24v4M78 24v4M82 24v4"/>
+              <circle class="hat-pom" cx="70" cy="7.6" r="5.2"/>
+            </g>
           </g>
+          <g class="scarf winter-only"><path class="scarf-tail" d="M83 88l5 15 10-2-4-15z"/>
+            <path class="scarf-band" d="M38 79Q70 92 102 79Q107 86 103 92Q70 105 37 92Q33 86 38 79z"/>
+            <path class="scarf-stripe" d="M49 84.5v10M59 87v10M81 87v10M91 84.5v10M85 96l10-2"/></g>
           <ellipse class="fur paw-l" cx="52" cy="100" rx="12" ry="7"/>
           <g class="paw"><ellipse class="fur" cx="88" cy="100" rx="12" ry="7"/></g>
         </g><text class="q" x="112" y="24">?</text>
@@ -173,6 +198,6 @@
   <div class="wrap fbottom">© <span id="y">2026</span> AC App Labs. All rights reserved.</div>
 </footer>
 
-<script src="/assets/site.js?v=21"></script>
+<script src="/assets/site.js?v=22"></script>
 </body>
 </html>

@@ -47,6 +47,7 @@ TR = {
     "AC App Labs is an independent software studio making Android apps, Windows tools and PC games. Privacy first, tested hard, built with care.":
         "AC App Labs; Android uygulamaları, Windows araçları ve PC oyunları yapan bağımsız bir yazılım stüdyosu. Önce gizlilik, sıkı testler, özenli işçilik.",
     "What we are working on": "Üzerinde çalıştıklarımız",
+    "Happy holidays from the studio": "Stüdyodan mutlu yıllar",
     "Wayfile, soon on Google Play": "Wayfile, yakında Google Play'de",
     "Rackside, in field testing": "Rackside, saha testinde",
     "A PC game and a new Android app, in design": "Bir PC oyunu ve yeni bir Android uygulaması, tasarımda",
